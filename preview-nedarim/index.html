@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Preview — Partner with Aitz Chaim Kollel Network</title>
+<title>Preview · Partner with Aitz Chaim Kollel Network</title>
 <meta name="description" content="Partner in the Torah of over fifty avreichim in Beitar Illit and Beit Shemesh. One-time or monthly gifts. US tax-deductible 501(c)(3).">
 <link rel="canonical" href="https://aitzchaimkollel.org/preview-nedarim/">
 <meta name="theme-color" content="#1F3061">
@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Partner in the Torah of over fifty avreichim in Beitar Illit and Beit Shemesh. One-time or monthly gifts. US tax-deductible 501(c)(3).">
 <meta name="twitter:image" content="https://aitzchaimkollel.org/og.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600&display=swap">
 <style>
   html,body{margin:0;overflow-x:hidden;max-width:100%}
   /* Layout: full-width pine masthead, a single centered giving card on ivory, quiet footer. */
@@ -313,95 +313,86 @@
     .pay-sheet-head{padding-top:14px;border-radius:8px 8px 0 0}
   }
 
-  /* Preview banner — discreet, not part of the live site */
-  .preview-banner{
-    background:var(--pine-deep);
-    color:rgba(243,239,226,.78);
-    font-size:12.5px;
-    line-height:1.45;
-    text-align:center;
-    padding:8px 16px;
-    border-bottom:1px solid rgba(169,131,58,.35);
-  }
-  .preview-banner b{
-    color:var(--gold-bright);
-    font-weight:600;
-    font-family:var(--body);
-    font-size:10.5px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    margin-right:8px;
-  }
+  /* ===== Preview strip (discreet) ===== */
+  .preview-strip{background:var(--pine-deep);color:rgba(243,239,226,.55);font-size:11px;letter-spacing:.04em;line-height:1;text-align:center;padding:7px 12px;border-bottom:1px solid rgba(243,239,226,.08)}
+  .preview-strip b{color:var(--gold-bright);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:9.5px;margin-right:8px}
 
-  /* Nedarim Plus alternative (USD, no US tax receipt) */
-  .nedarim{
-    margin-top:0;
-    margin-bottom:14px;
-    border:1px solid var(--chip-line);
-    border-radius:3px;
-    padding:18px 16px 16px;
-    background:var(--chip);
-  }
-  .nedarim-head{margin:0 0 4px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-  .nedarim-head .zelle-head{margin:0}
-  .soon-flag{
-    display:inline-block;font-family:var(--body);font-size:10px;font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--gold);
-    padding:2px 9px;border-radius:999px;
-  }
-  .nedarim-lead{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.55}
-  .nedarim-notice{
-    font-size:13px;line-height:1.65;color:var(--ink);
-    background:var(--surface);border:1px solid var(--line);border-radius:3px;
-    padding:12px 14px;margin:0 0 16px;
-  }
-  .nedarim-notice strong{font-weight:600}
-  .nfield{margin:0 0 12px}
-  .nfield label{
-    display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;
-  }
-  .ninput{
-    width:100%;font-family:var(--body);font-size:15px;color:var(--ink);
-    background:var(--surface);border:1px solid var(--chip-line);border-radius:3px;padding:12px;
-  }
-  .ninput::placeholder{color:var(--muted);opacity:.75}
-  .ninput:focus{outline:none;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-  #NedarimFrame{
-    width:100%;height:0;border:1px solid var(--chip-line);border-radius:3px;
-    background:var(--surface);display:block;-webkit-box-sizing:border-box;box-sizing:border-box;
-  }
-  .nedarim-wait{text-align:center;padding:14px 0;color:var(--muted);font-size:12.5px}
-  .nedarim-wait[hidden],.nedarim-ok[hidden],.nedarim-charging[hidden]{display:none !important}
-  .nedarim-ok{font-weight:600;color:var(--pine);padding:10px 4px;text-align:center;line-height:1.5}
-  @media (prefers-color-scheme:dark){.nedarim-ok{color:var(--gold-bright)}}
-  .nedarim-err{font-weight:600;color:#C0503C;font-size:13px;padding:6px 0 0;text-align:center;min-height:1px}
-  @media (prefers-color-scheme:dark){.nedarim-err{color:#E39383}}
-  .nedarim-pay{
-    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    margin-top:14px;background:var(--pine);color:var(--pine-ink);font-family:var(--display);
-    font-size:18px;letter-spacing:.02em;text-align:center;padding:15px 18px;border-radius:3px;
-    border:1px solid var(--pine);cursor:pointer;transition:background .15s,transform .05s;
-  }
-  .nedarim-pay:hover{background:var(--pine-deep)}
-  .nedarim-pay:active{transform:translateY(1px)}
-  .nedarim-pay:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .nedarim-pay:disabled{opacity:.6;cursor:default;transform:none}
-  .nedarim-pay .lock{width:15px;height:15px;flex:0 0 auto;opacity:.85}
-  .nedarim-pay .lock path,.nedarim-pay .lock rect{stroke:var(--pine-ink)}
-  .nedarim-charging{text-align:center;padding:14px 0;color:var(--muted);font-size:12.5px}
-  .nedarim-secure{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.5}
-  .nedarim-fallback{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.5}
-  .nedarim-fallback a{color:var(--gold-ink);text-decoration:none;border-bottom:1px solid var(--gold-ink)}
-  .nedarim-fallback a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+  /* ===== Payment method tabs ===== */
+  .paytabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}
+  .paytab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font-family:var(--body);color:var(--ink);background:var(--chip);border:1px solid var(--chip-line);border-radius:3px;padding:13px 14px 12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s,color .15s;position:relative}
+  .paytab:hover{border-color:var(--gold)}
+  .paytab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .paytab .pt-t{font-family:var(--display);font-size:16px;line-height:1.15}
+  .paytab .pt-s{font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .paytab[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:var(--pine-ink);box-shadow:inset 0 0 0 1px var(--gold-bright)}
+  .paytab[aria-selected="true"] .pt-s{color:rgba(243,239,226,.74)}
+  .tabpanel[hidden]{display:none !important}
+  .tabpanel{animation:tabIn .22s ease-out}
+  @keyframes tabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.tabpanel{animation:none}}
+  .tabpanel .donate{margin-top:0}
+  .tabpanel .more{margin-top:26px}
 
+  /* ===== Nedarim Plus panel ===== */
+  .ned-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 18px}
+  .ned-title{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;margin:0}
+  .ned-sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .soon-flag{flex:0 0 auto;margin-top:2px;font-family:var(--body);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;white-space:nowrap;line-height:1.3}
+  @media (prefers-color-scheme:dark){.soon-flag{color:var(--gold-bright)}}
+  .ned-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;margin:0 0 20px}
+  .ned-grid .full{grid-column:1 / -1}
+  .nf label{display:block;font-family:"Assistant",var(--body);font-size:16px;line-height:1.3;color:#808080;margin:0 0 2px 1px}
+  .nf label i{font-style:normal;opacity:.8}
+  .nf input{width:100%;height:55px;font-family:"Assistant",Arial,sans-serif;font-size:16px;color:#25292d;background:#fff;border:1px solid #CBCBCB;border-radius:5px;padding:0 18px;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+  .nf input::placeholder{color:#a7a7ad}
+  .nf input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .ned-card-sep{display:flex;align-items:center;gap:12px;margin:0 0 6px;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+  .ned-card-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ned-frame{position:relative;margin:0 0 6px}
+  #NedarimFrame{display:block;width:100%;height:0;border:0;background:transparent;color-scheme:light;overflow:hidden}
+  .ned-skel{display:grid;gap:14px;padding:12px 0 8px}
+  .ned-skel[hidden]{display:none !important}
+  .ned-skel div{height:55px;border-radius:5px;background:linear-gradient(100deg,rgba(255,255,255,.55) 20%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.55) 60%);background-size:220% 100%;border:1px solid rgba(203,203,203,.7);animation:skel 1.4s ease-in-out infinite}
+  .ned-skel div:nth-child(2),.ned-skel div:nth-child(3){width:100%}
+  @keyframes skel{from{background-position:120% 0}to{background-position:-120% 0}}
+  @media (prefers-reduced-motion:reduce){.ned-skel div{animation:none}}
+  .ned-slow{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55;padding:6px 0 2px}
+  .ned-slow[hidden]{display:none !important}
+  .ned-slow a,.ned-switch{color:var(--gold-ink);text-decoration:none;border:0;border-bottom:1px solid var(--gold-ink);background:none;padding:0;font:inherit;cursor:pointer}
+  @media (prefers-color-scheme:dark){.ned-slow a,.ned-switch{color:var(--gold-bright);border-bottom-color:var(--gold-bright)}}
+  .ned-secure{display:block}
+  .ned-secure svg{display:inline-block;vertical-align:-2px;margin-right:6px}
+  button.donate{cursor:pointer;-webkit-appearance:none;appearance:none}
+  button.donate:disabled{opacity:.55;cursor:default}
+  button.donate:disabled:hover{background:var(--pine)}
+  .ned-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(243,239,226,.35);border-top-color:var(--pine-ink);animation:paySpin .7s linear infinite;flex:0 0 auto}
+  .ned-spin[hidden]{display:none}
+  .ned-err{color:#C0503C;font-size:13px;line-height:1.5;text-align:center;margin:12px 0 0;min-height:1px}
+  @media (prefers-color-scheme:dark){.ned-err{color:#E39383}}
+  .ned-note{display:flex;gap:9px;align-items:flex-start;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.6}
+  .ned-note svg{flex:0 0 auto;width:14px;height:14px;margin-top:3px}
+  .ned-note svg circle,.ned-note svg path{stroke:var(--muted)}
+  .ned-done{text-align:center;padding:26px 8px 10px}
+  .ned-done[hidden]{display:none !important}
+  .ned-done .tick{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 14px}
+  .ned-done .tick svg{width:20px;height:20px}
+  .ned-done .tick path{stroke:var(--gold-ink)}
+  .ned-done h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 6px}
+  .ned-done p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  @media (max-width:520px){
+    .ned-grid{grid-template-columns:1fr}
+    .paytab{padding:12px 11px 11px}
+    .paytab .pt-t{font-size:15px}
+    .ned-head{flex-direction:column;gap:8px}
+    .soon-flag{margin-top:0}
+  }
   @media (prefers-reduced-motion:reduce){
     .pay-sheet-dialog,.pay-sheet-spinner{animation:none !important;transform:none}
   }
 </style>
 </head>
 <body>
-
-<p class="preview-banner"><b>Preview</b> A design sample of a new payment option. This is not the live donation page — charges through Nedarim Plus are not active yet.</p>
+<div class="preview-strip"><b>Preview</b>Design sample · the Nedarim Plus option is not active yet</div>
 
 <div class="band">
   <div class="inner masthead">
@@ -469,6 +460,20 @@
         </div>
         <p class="any-note">Every amount is a cherished partnership in Torah.</p>
 
+
+        <span class="field-label" id="payLabel" style="margin-top:28px">Payment method</span>
+        <div class="paytabs" role="tablist" aria-labelledby="payLabel">
+          <button type="button" class="paytab" role="tab" id="tabTax" aria-selected="true" aria-controls="panelTax" tabindex="0">
+            <span class="pt-t">US tax receipt</span>
+            <span class="pt-s">Card, DAF &amp; Zelle</span>
+          </button>
+          <button type="button" class="paytab" role="tab" id="tabNed" aria-selected="false" aria-controls="panelNed" tabindex="-1">
+            <span class="pt-t">Apple Pay &amp; card</span>
+            <span class="pt-s">No US receipt</span>
+          </button>
+        </div>
+
+        <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax">
         <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=500&amp;xEnableRecurring=1&amp;xIntervalType=Month&amp;xIntervalCount=1&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html%3Fmo%3D1" target="_blank" rel="noopener noreferrer">
           <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
           <span id="donateLabel">Partner · $500 / month</span>
@@ -479,51 +484,9 @@
           Your card details are entered on our secure Cardknox payment page — never on this page.
         </p>
 
+
         <div class="more">
           <div class="more-sep">Other ways to partner</div>
-
-
-          <div class="nedarim" id="nedarimBox">
-            <div class="nedarim-head">
-              <div class="zelle-head">Card, or Apple Pay</div>
-              <span class="soon-flag">Apple Pay coming soon</span>
-            </div>
-            <p class="nedarim-lead">Give through Nedarim Plus, in US dollars, without leaving this page. The amount follows the partnership you chose above.</p>
-            <p class="nedarim-notice">Donations through this option <strong>do not receive a US tax-deductible receipt</strong>. If you need a US receipt, please use the partnership button above, The Donors Fund, or Zelle.</p>
-
-            <div class="nfield">
-              <label for="nedarimName">Name</label>
-              <input class="ninput" id="nedarimName" type="text" maxlength="60" autocomplete="name" placeholder="Your full name">
-            </div>
-            <div class="nfield">
-              <label for="nedarimMail">Email</label>
-              <input class="ninput" id="nedarimMail" type="email" maxlength="80" autocomplete="email" placeholder="For a confirmation from Nedarim Plus">
-            </div>
-            <div class="nfield">
-              <label for="nedarimPhone">Phone</label>
-              <input class="ninput" id="nedarimPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="Optional">
-            </div>
-
-            <iframe id="NedarimFrame" title="Secure card form — Nedarim Plus" scrolling="no" src="about:blank" allow="payment"></iframe>
-            <div class="nedarim-wait" id="WaitNedarimFrame">Connecting to the secure payment form…</div>
-
-            <div id="nedarimOk" class="nedarim-ok" hidden>Thank you — your partnership has been received.</div>
-
-            <div id="nedarimPayWrap">
-              <button type="button" class="nedarim-pay" id="nedarimPayBtn">
-                <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span id="nedarimPayLabel">Give · $500 / month</span>
-              </button>
-              <div class="nedarim-err" id="nedarimErr" role="alert"></div>
-            </div>
-            <div class="nedarim-charging" id="nedarimCharging" hidden>Processing your gift, please wait…</div>
-
-            <p class="nedarim-secure">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="13" height="13"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
-              Card details are entered on Nedarim Plus’s secure form — never stored on this page.
-            </p>
-            <p class="nedarim-fallback">If the form does not appear, you can also <a id="nedarimHostedLink" href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s payment page</a>.</p>
-          </div>
 
           <!-- Apple Pay (IsraelGives) frozen 3.12.2026 at Yisrael Meir's request; remove this comment wrapper to restore.
           <a class="alt-btn" href="https://secured.israelgives.org/en/give/YissacharZevulunagreement" data-givingtech-modal="https://secured.israelgives.org/en/give/YissacharZevulunagreement" data-givingtech-title="IsraelGives donation form" target="_blank" rel="noopener noreferrer">
@@ -572,11 +535,61 @@
             <p class="zdone" id="zelleDone" hidden>Thank you — the kollel has been notified of your partnership.</p>
           </div>
         </div>
+
+        </div>
+
+        <div class="tabpanel" id="panelNed" role="tabpanel" aria-labelledby="tabNed" hidden>
+          <div id="nedForm">
+            <div class="ned-head">
+              <div>
+                <h3 class="ned-title">Give by card</h3>
+                <p class="ned-sub">US dollars · secure form by Nedarim Plus</p>
+              </div>
+              <span class="soon-flag">Apple Pay soon</span>
+            </div>
+
+            <div class="ned-grid">
+              <div class="nf full"><label for="nedName">Full name:</label><input id="nedName" type="text" maxlength="60" autocomplete="name"></div>
+              <div class="nf"><label for="nedMail">Email:</label><input id="nedMail" type="email" maxlength="80" autocomplete="email" inputmode="email"></div>
+              <div class="nf"><label for="nedPhone">Phone: <i>(optional)</i></label><input id="nedPhone" type="tel" maxlength="30" autocomplete="tel"></div>
+            </div>
+
+            <div class="ned-card-sep">Card details</div>
+            <div class="ned-frame">
+              <div class="ned-skel" id="nedSkel" aria-hidden="true"><div></div><div></div><div></div></div>
+              <iframe id="NedarimFrame" title="Secure card form · Nedarim Plus" scrolling="no" src="about:blank" allow="payment"></iframe>
+              <p class="ned-slow" id="nedSlow" hidden>The secure form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
+            </div>
+
+            <button type="button" class="donate" id="nedGive" style="margin-top:6px">
+              <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="ned-spin" id="nedSpin" hidden></span>
+              <span id="nedGiveLabel">Give · $500 / month</span>
+            </button>
+            <p class="ned-err" id="nedErr" role="alert"></p>
+
+            <p class="secure ned-secure">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Card details go straight to Nedarim Plus’s secure form — never to this page.
+            </p>
+
+            <div class="ned-note">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.6"/><path d="M12 11v5M12 8h.01" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Gifts through this option do not receive a US tax-deductible receipt. Need one? <button type="button" class="ned-switch" id="nedSwitch">Choose US tax receipt</button></span>
+            </div>
+          </div>
+
+          <div class="ned-done" id="nedDone" hidden>
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Thank you</h3>
+            <p>Your partnership in Torah has been received.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <p class="note">You'll be taken to our secure payment page to complete your partnership. A tax-deductible receipt is emailed to you once it's processed.</p>
-    <p class="trust">A US tax-deductible 501(c)(3) · Congregation Bais Shalom · EIN 46-4301263</p>
+    <p class="note" id="noteTax">You'll be taken to our secure payment page to complete your partnership. A tax-deductible receipt is emailed to you once it's processed.</p>
+    <p class="trust" id="trustTax">A US tax-deductible 501(c)(3) · Congregation Bais Shalom · EIN 46-4301263</p>
   </div>
 </main>
 
@@ -659,7 +672,7 @@
     label.textContent = currentAmount > 0
       ? ("Partner · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
       : "Choose your partnership";
-    if (typeof syncNedarimButton === "function") syncNedarimButton();
+    if (typeof syncNed === "function") syncNed();
   }
 
   var payStatePushed = false;
@@ -874,95 +887,120 @@
   }
 
 
-  /* Nedarim Plus iframe — demo only. ApiValid is a placeholder; do not charge. */
-  var NEDARIM_MOSAD = "7008241";
-  var NEDARIM_API_VALID = "API_VALID_PLACEHOLDER";
-  var NEDARIM_IFRAME_SRC = "https://matara.pro/nedarimplus/iframe?language=en";
-  var nedarimPayBtn = document.getElementById("nedarimPayBtn");
-  var nedarimPayLabel = document.getElementById("nedarimPayLabel");
-  var nedarimPayWrap = document.getElementById("nedarimPayWrap");
-  var nedarimCharging = document.getElementById("nedarimCharging");
-  var nedarimErr = document.getElementById("nedarimErr");
-  var nedarimOk = document.getElementById("nedarimOk");
-  var nedarimBusy = false;
-  var nedarimSrcSet = false;
+  /* ===== Payment method tabs + Nedarim Plus (preview; ApiValid is a placeholder, nothing can be charged) ===== */
+  var NED_MOSAD = "7008241";
+  var NED_API_VALID = "API_VALID_PLACEHOLDER";
+  // language=en: English labels; Picture=Hide: hides Nedarim's own badge; style=causematchnew: white 55px rounded inputs
+  var NED_SRC = "https://www.matara.pro/nedarimplus/iframe/?language=en&Picture=Hide&style=causematchnew";
+  var tabTax = document.getElementById("tabTax"), tabNed = document.getElementById("tabNed");
+  var panelTax = document.getElementById("panelTax"), panelNed = document.getElementById("panelNed");
+  var nedFrame = document.getElementById("NedarimFrame");
+  var nedSkel = document.getElementById("nedSkel"), nedSlow = document.getElementById("nedSlow");
+  var nedGive = document.getElementById("nedGive"), nedGiveLabel = document.getElementById("nedGiveLabel");
+  var nedSpin = document.getElementById("nedSpin"), nedErr = document.getElementById("nedErr");
+  var nedBusy = false, nedLoaded = false, nedReady = false, nedTimer = null;
 
-  function syncNedarimButton(){
-    if (nedarimPayLabel){
-      nedarimPayLabel.textContent = currentAmount > 0
+  function syncNed(){
+    if (!nedGiveLabel) return;
+    if (!nedBusy){
+      nedGiveLabel.textContent = currentAmount > 0
         ? ("Give · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
-        : "Choose your partnership above";
+        : "Choose an amount above";
     }
-    if (nedarimPayBtn) nedarimPayBtn.disabled = nedarimBusy || currentAmount <= 0;
+    nedGive.disabled = nedBusy || currentAmount <= 0;
   }
+  function nedPost(data){ if (nedFrame && nedFrame.contentWindow) nedFrame.contentWindow.postMessage(data, "*"); }
 
-  function postNedarim(data){
-    var frame = document.getElementById("NedarimFrame");
-    if (frame && frame.contentWindow) frame.contentWindow.postMessage(data, "*");
+  // Set the iframe src and register the message listener ONCE, the first time the tab is opened
+  function loadNedarim(){
+    if (nedLoaded) return;
+    nedLoaded = true;
+    window.addEventListener("message", onNedMessage, false);
+    // Ask for the height on load, and keep asking for a few seconds until Nedarim answers
+    nedFrame.addEventListener("load", function(){
+      var tries = 0;
+      (function ask(){
+        if (nedReady || tries++ > 12) return;
+        nedPost({ Name: "GetHeight" });
+        setTimeout(ask, 700);
+      })();
+    });
+    nedFrame.src = NED_SRC;
+    nedTimer = setTimeout(function(){ if (!nedReady && nedSlow) nedSlow.hidden = false; }, 9000);
   }
-
-  function isNedarimOrigin(origin){
-    if (!origin) return false;
-    try {
-      var host = new URL(origin).hostname;
-      return host === "matara.pro" || host === "www.matara.pro";
-    } catch (e){ return false; }
-  }
-
-  function setNedarimCharging(on){
-    nedarimBusy = on;
-    if (nedarimPayWrap) nedarimPayWrap.style.display = on ? "none" : "block";
-    if (nedarimCharging) nedarimCharging.hidden = !on;
-    syncNedarimButton();
-  }
-
-  function readNedarimMessage(event){
-    if (!isNedarimOrigin(event.origin)) return;
-    if (!event.data || !event.data.Name) return;
-    switch (event.data.Name){
-      case "Height":
-        var frame = document.getElementById("NedarimFrame");
-        var wait = document.getElementById("WaitNedarimFrame");
-        if (frame) frame.style.height = (parseInt(event.data.Value, 10) + 15) + "px";
-        if (wait) wait.hidden = true;
-        break;
-      case "TransactionResponse":
-        setNedarimCharging(false);
-        var val = event.data.Value || {};
-        if (val.Status === "Error"){
-          if (nedarimErr) nedarimErr.textContent = val.Message || "The payment could not be completed. Please try again.";
-          if (nedarimOk) nedarimOk.hidden = true;
-        } else {
-          if (nedarimErr) nedarimErr.textContent = "";
-          if (nedarimOk) nedarimOk.hidden = false;
-          if (nedarimPayWrap) nedarimPayWrap.style.display = "none";
-        }
-        break;
+  function onNedMessage(event){
+    var okOrigin = false;
+    try { var h = new URL(event.origin).hostname; okOrigin = (h === "matara.pro" || h === "www.matara.pro"); } catch (e){}
+    if (!okOrigin || !event.data || !event.data.Name) return;
+    if (event.data.Name === "Height"){
+      nedFrame.style.height = (parseInt(event.data.Value, 10) + 15) + "px";
+      nedReady = true; clearTimeout(nedTimer);
+      if (nedSkel) nedSkel.hidden = true;
+      if (nedSlow) nedSlow.hidden = true;
+    } else if (event.data.Name === "TransactionResponse"){
+      setNedBusy(false);
+      var v = event.data.Value || {};
+      if (v.Status === "Error"){
+        nedErr.textContent = v.Message || "The payment could not be completed. Please check your details and try again.";
+      } else {
+        document.getElementById("nedForm").hidden = true;
+        document.getElementById("nedDone").hidden = false;
+      }
     }
   }
+  function setNedBusy(on){
+    nedBusy = on;
+    nedSpin.hidden = !on;
+    nedGiveLabel.textContent = on ? "Processing…" : "";
+    syncNed();
+  }
+  function selectTab(which, focus){
+    var ned = which === "ned";
+    tabTax.setAttribute("aria-selected", ned ? "false" : "true");
+    tabNed.setAttribute("aria-selected", ned ? "true" : "false");
+    tabTax.tabIndex = ned ? -1 : 0; tabNed.tabIndex = ned ? 0 : -1;
+    panelTax.hidden = ned; panelNed.hidden = !ned;
+    document.getElementById("noteTax").hidden = ned;
+    document.getElementById("trustTax").hidden = ned;
+    if (ned) loadNedarim();
+    if (focus) (ned ? tabNed : tabTax).focus();
+  }
+  tabTax.addEventListener("click", function(){ selectTab("tax"); });
+  tabNed.addEventListener("click", function(){ selectTab("ned"); });
+  [tabTax, tabNed].forEach(function(t){
+    t.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End"){
+        e.preventDefault();
+        selectTab((e.key === "ArrowLeft" || e.key === "Home") ? "tax" : "ned", true);
+      }
+    });
+  });
+  document.getElementById("nedSwitch").addEventListener("click", function(){
+    selectTab("tax");
+    tabTax.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  var nedResize;
+  window.addEventListener("resize", function(){
+    clearTimeout(nedResize);
+    nedResize = setTimeout(function(){ if (nedReady) nedPost({ Name: "GetHeight" }); }, 200);
+  });
 
-  function payNedarim(){
-    if (nedarimBusy) return;
-    if (nedarimErr) nedarimErr.textContent = "";
-    if (nedarimOk) nedarimOk.hidden = true;
-    var name = ((document.getElementById("nedarimName") || {}).value || "").trim();
-    var mail = ((document.getElementById("nedarimMail") || {}).value || "").trim();
-    var phone = ((document.getElementById("nedarimPhone") || {}).value || "").trim();
-    if (currentAmount <= 0){
-      if (nedarimErr) nedarimErr.textContent = "Please choose a partnership amount above.";
-      return;
-    }
-    if (!name){
-      if (nedarimErr) nedarimErr.textContent = "Please enter your name.";
-      var n = document.getElementById("nedarimName"); if (n) n.focus();
-      return;
-    }
-    setNedarimCharging(true);
-    postNedarim({
+  nedGive.addEventListener("click", function(){
+    if (nedBusy) return;
+    nedErr.textContent = "";
+    var name = (document.getElementById("nedName").value || "").trim();
+    var mail = (document.getElementById("nedMail").value || "").trim();
+    var phone = (document.getElementById("nedPhone").value || "").trim();
+    if (currentAmount <= 0){ nedErr.textContent = "Please choose an amount above."; return; }
+    if (!name){ nedErr.textContent = "Please enter your name."; document.getElementById("nedName").focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)){ nedErr.textContent = "Please enter a valid email address."; document.getElementById("nedMail").focus(); return; }
+    if (!nedReady){ nedErr.textContent = "The secure card form is still loading. Please try again in a moment."; return; }
+    setNedBusy(true);
+    nedPost({
       Name: "FinishTransaction2",
       Value: {
-        Mosad: NEDARIM_MOSAD,
-        ApiValid: NEDARIM_API_VALID,
+        Mosad: NED_MOSAD,
+        ApiValid: NED_API_VALID,
         PaymentType: currentFreq === "month" ? "HK" : "Ragil",
         Currency: "2",
         Zeout: "",
@@ -975,7 +1013,7 @@
         Amount: String(currentAmount),
         Tashlumim: "1",
         Groupe: "",
-        Comment: "Aitz Chaim Kollel Network" + (currentFreq === "month" ? " — monthly partnership" : " — one-time partnership"),
+        Comment: "Aitz Chaim Kollel Network · " + (currentFreq === "month" ? "monthly" : "one-time") + " · website",
         Param1: "",
         Param2: "",
         ForceUpdateMatching: "",
@@ -984,19 +1022,10 @@
         Tokef: ""
       }
     });
-  }
-
-  // Register the listener and set the iframe src ONCE only, on first load.
-  if (window.addEventListener){ window.addEventListener("message", readNedarimMessage, false); }
-  else { window.attachEvent("onmessage", readNedarimMessage); }
-  var nedarimFrame = document.getElementById("NedarimFrame");
-  if (nedarimFrame && !nedarimSrcSet){
-    nedarimFrame.onload = function(){ postNedarim({Name: "GetHeight"}); };
-    nedarimFrame.src = NEDARIM_IFRAME_SRC;
-    nedarimSrcSet = true;
-  }
-  if (nedarimPayBtn) nedarimPayBtn.addEventListener("click", payNedarim);
-  syncNedarimButton();
+  });
+  syncNed();
+  // Preview convenience: /preview-nedarim/#nedarim opens the Nedarim tab directly
+  if (location.hash === "#nedarim") selectTab("ned");
 
 </script>
 <script src="https://secured.givingtech.org/Content/js/givingtech-embed.js" async></script>
