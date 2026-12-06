@@ -504,26 +504,26 @@
 
         <span class="field-label" id="freqLabel">Frequency</span>
         <div class="freq" role="group" aria-labelledby="freqLabel">
-          <button type="button" data-freq="once" aria-pressed="false">One-time</button>
-          <button type="button" data-freq="month" aria-pressed="true">Monthly</button>
+          <button type="button" data-freq="once" aria-pressed="true">One-time</button>
+          <button type="button" data-freq="month" aria-pressed="false">Monthly</button>
         </div>
 
         <span class="field-label" id="tierLabel">Choose your partnership</span>
         <div class="tiers" role="group" aria-labelledby="tierLabel">
-          <button type="button" class="tier" data-year="432" data-month="36" aria-pressed="false">
+          <button type="button" class="tier" data-year="36" data-month="36" aria-pressed="false">
             <span class="tier-info"><span class="tier-title">A candle of Torah</span><span class="tier-sub">a share in the light of Torah learning</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier tier-rec" data-year="864" data-month="72" aria-pressed="true">
+          <button type="button" class="tier tier-rec" data-year="72" data-month="72" aria-pressed="true">
             <span class="tier-info"><span class="tier-flag">Recommended</span><span class="tier-title">A full menorah of learning</span><span class="tier-sub">all eight lights of Torah</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier" data-year="2160" data-month="180" aria-pressed="false">
+          <button type="button" class="tier" data-year="180" data-month="180" aria-pressed="false">
             <span class="tier-info"><span class="tier-title">An hour of daily learning</span><span class="tier-sub">of one avreich</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier" data-year="4320" data-month="360" aria-pressed="false">
-            <span class="tier-info"><span class="tier-title">A morning seder</span><span class="tier-sub">of one avreich</span></span>
+          <button type="button" class="tier" data-year="1000" data-month="1000" aria-pressed="false">
+            <span class="tier-info"><span class="tier-title">A full avreich</span><span class="tier-sub">a month of his Torah learning</span></span>
             <span class="tier-amt"></span>
           </button>
         </div>
@@ -549,9 +549,9 @@
         </div>
 
         <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax" hidden>
-        <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=72&amp;xEnableRecurring=1&amp;xIntervalType=Month&amp;xIntervalCount=1&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html%3Fmo%3D1" target="_blank" rel="noopener noreferrer">
+        <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=72&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html" target="_blank" rel="noopener noreferrer">
           <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span id="donateLabel">Partner · $72 / month</span>
+          <span id="donateLabel">Partner · $72</span>
         </a>
 
         <p class="secure">
@@ -636,7 +636,7 @@
             <button type="button" class="donate" id="nedGive" style="margin-top:6px">
               <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
               <span class="ned-spin" id="nedSpin" hidden></span>
-              <span id="nedGiveLabel">Give · $72 / month</span>
+              <span id="nedGiveLabel">Give · $72</span>
             </button>
             <p class="ned-err" id="nedErr" role="alert"></p>
 
@@ -692,7 +692,7 @@
     <header class="pay-sheet-head">
       <div class="pay-sheet-brand">
         <p class="pay-sheet-org" id="paySheetTitle">Aitz Chaim Kollel Network</p>
-        <p class="pay-sheet-amt" id="paySheetAmount">$72 / month</p>
+        <p class="pay-sheet-amt" id="paySheetAmount">$72 one-time</p>
       </div>
       <p class="pay-sheet-secure">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -724,7 +724,7 @@
   var btn = document.getElementById("donateBtn");
   var label = document.getElementById("donateLabel");
 
-  var currentFreq = "month";   // "once" or "month"
+  var currentFreq = "once";   // "once" or "month"
   var selectedTier = document.querySelector('.tier[aria-pressed="true"]');
 
   function fmt(n){ return "$" + Number(n).toLocaleString("en-US"); }
@@ -733,7 +733,7 @@
 
   function renderTierAmts(){
     tiers.forEach(function(t){
-      t.querySelector(".tier-amt").innerHTML = fmt(tierAmount(t)) + "<small>/" + (currentFreq === "month" ? "mo" : "yr") + "</small>";
+      t.querySelector(".tier-amt").innerHTML = fmt(tierAmount(t)) + (currentFreq === "month" ? "<small>/mo</small>" : "");
     });
   }
 
