@@ -113,6 +113,13 @@
   .freq{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--chip-line);border-radius:3px;overflow:hidden;margin-bottom:24px}
   .freq button{font-family:var(--body);font-size:15px;color:var(--muted);background:var(--chip);border:0;padding:13px 10px;cursor:pointer;transition:.15s;letter-spacing:.01em}
   .freq button+button{border-left:1px solid var(--chip-line)}
+  .upsell{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px;padding:12px 14px;border:1px dashed var(--pine);border-radius:12px;background:var(--surface)}
+  .upsell[hidden]{display:none}
+  .upsell-t{font-size:14px;line-height:1.35}
+  .upsell-t b{display:block;font-weight:600}
+  .upsell-t span{opacity:.75;font-size:13px}
+  .upsell-btn{flex:none;border:1px solid var(--pine);background:transparent;color:var(--pine);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .upsell-btn:hover{background:var(--pine);color:var(--pine-ink)}
   .freq button[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);font-weight:500}
   .freq button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 
@@ -549,6 +556,10 @@
         </div>
 
         <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax" hidden>
+        <div class="upsell" data-upsell hidden>
+          <div class="upsell-t"><b>Make it monthly?</b><span><span data-upsell-amt>$72</span> every month · cancel anytime</span></div>
+          <button type="button" class="upsell-btn" data-upsell-go>Make it monthly</button>
+        </div>
         <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=72&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html" target="_blank" rel="noopener noreferrer">
           <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
           <span id="donateLabel">Partner · $72</span>
@@ -633,7 +644,11 @@
               <p class="ned-slow" id="nedSlow" hidden>The secure form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
             </div>
 
-            <button type="button" class="donate" id="nedGive" style="margin-top:6px">
+            <div class="upsell" data-upsell hidden>
+          <div class="upsell-t"><b>Make it monthly?</b><span><span data-upsell-amt>$72</span> every month · cancel anytime</span></div>
+          <button type="button" class="upsell-btn" data-upsell-go>Make it monthly</button>
+        </div>
+        <button type="button" class="donate" id="nedGive" style="margin-top:6px">
               <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
               <span class="ned-spin" id="nedSpin" hidden></span>
               <span id="nedGiveLabel">Give · $72</span>
@@ -846,6 +861,21 @@
     location.href = href;
   });
 
+
+  function renderUpsell(){
+    var show = currentFreq === "once" && currentAmount > 0;
+    document.querySelectorAll("[data-upsell]").forEach(function(u){ u.hidden = !show; });
+    document.querySelectorAll("[data-upsell-amt]").forEach(function(e){ e.textContent = fmt(currentAmount); });
+  }
+  document.querySelectorAll("[data-upsell-go]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = document.querySelector('.freq button[data-freq="month"]');
+      if (m) m.click();
+    });
+  });
+  document.addEventListener("click", function(){ setTimeout(renderUpsell, 0); }, true);
+  document.addEventListener("input", function(){ setTimeout(renderUpsell, 0); }, true);
+  setTimeout(renderUpsell, 0);
   freqBtns.forEach(function(b){
     b.addEventListener("click", function(){
       freqBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
