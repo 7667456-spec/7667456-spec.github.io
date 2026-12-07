@@ -324,6 +324,7 @@
   .preview-strip b{color:var(--gold-bright);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:9.5px;margin-right:8px}
 
   /* ===== Payment method tabs ===== */
+  .paytabs,#panelNed{display:none!important}
   .paytabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}
   .paytab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font-family:var(--body);color:var(--ink);background:var(--chip);border:1px solid var(--chip-line);border-radius:3px;padding:13px 14px 12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s,color .15s;position:relative}
   .paytab:hover{border-color:var(--gold)}
@@ -555,7 +556,7 @@
           </button>
         </div>
 
-        <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax" hidden>
+        <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax">
         <div class="upsell" data-upsell hidden>
           <div class="upsell-t"><b>Make it monthly?</b><span><span data-upsell-amt>$72</span> every month · cancel anytime</span></div>
           <button type="button" class="upsell-btn" data-upsell-go>Make it monthly</button>
@@ -1066,6 +1067,7 @@
     syncNed();
   }
   function selectTab(which, focus){
+    which = "tax"; // Nedarim removed 7.12.2026 (no USD clearing yet)
     var ned = which === "ned";
     tabTax.setAttribute("aria-selected", ned ? "false" : "true");
     tabNed.setAttribute("aria-selected", ned ? "true" : "false");
