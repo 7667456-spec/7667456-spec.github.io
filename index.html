@@ -530,7 +530,7 @@
             <span class="tier-info"><span class="tier-flag">Recommended</span><span class="tier-title">A full menorah of learning</span><span class="tier-sub">all eight lights of Torah</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier" data-year="180" data-month="180" aria-pressed="false">
+          <button type="button" class="tier" data-year="180" data-month="150" aria-pressed="false">
             <span class="tier-info"><span class="tier-title">An hour of daily learning</span><span class="tier-sub">of one avreich</span></span>
             <span class="tier-amt"></span>
           </button>
@@ -870,7 +870,8 @@
   function renderUpsell(){
     var show = currentFreq === "once" && currentAmount > 0;
     document.querySelectorAll("[data-upsell]").forEach(function(u){ u.hidden = !show; });
-    document.querySelectorAll("[data-upsell-amt]").forEach(function(e){ e.textContent = fmt(currentAmount); });
+    var selT = document.querySelector('.tier[aria-pressed="true"]'); var upAmt = (selT && selT.getAttribute("data-month")) ? Number(selT.getAttribute("data-month")) : currentAmount;
+    document.querySelectorAll("[data-upsell-amt]").forEach(function(e){ e.textContent = fmt(upAmt); });
   }
   document.querySelectorAll("[data-upsell-go]").forEach(function(b){
     b.addEventListener("click", function(){
