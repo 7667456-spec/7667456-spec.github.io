@@ -374,6 +374,10 @@
   .ned-done .tick path{stroke:var(--gold-ink)}
   .ned-done h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 6px}
   .ned-done p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .ned-done .ned-done-amt{margin:6px 0 0;font-family:var(--display);font-size:17px;color:var(--ink)}
+  .ned-done .ned-bracha{margin:20px auto 0;padding-top:18px;border-top:1px solid var(--line);max-width:40ch}
+  .ned-done .ned-bracha-en{font-style:italic;font-size:14.5px;line-height:1.65;color:var(--ink)}
+  .ned-done .ned-bracha-he{font-family:var(--hebrew);font-weight:500;font-size:19px;line-height:1.6;margin:10px 0 0;color:var(--gold-ink);direction:rtl}
   @media (max-width:520px){
     .ned-grid{grid-template-columns:1fr}
     .paytab{padding:12px 11px 11px}
@@ -576,6 +580,11 @@
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3>Thank you</h3>
             <p>Your partnership in Torah has been received.</p>
+            <p class="ned-done-amt" id="nedDoneAmt"></p>
+            <div class="ned-bracha">
+              <p class="ned-bracha-en">May the merit of supporting Torah learning bring you and your family bracha, hatzlacha, health and nachas.</p>
+              <p class="ned-bracha-he" lang="he" dir="rtl">יהי רצון שזכות התורה תעמוד לכם ולכל בני ביתכם לברכה והצלחה, בריאות ונחת.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -937,7 +946,10 @@
         nedErr.textContent = v.Message || "The payment could not be completed. Please check your details and try again.";
       } else {
         document.getElementById("nedForm").hidden = true;
+        var doneAmt = document.getElementById("nedDoneAmt");
+        if (doneAmt) doneAmt.textContent = currentAmount > 0 ? (fmt(currentAmount) + (currentFreq === "month" ? " / month" : " · one-time")) : "";
         document.getElementById("nedDone").hidden = false;
+        document.getElementById("nedDone").scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
   }
