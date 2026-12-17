@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner with Aitz Chaim Kollel Network</title>
+<meta name="description" content="Partner in the Torah of over fifty avreichim in Beitar Illit and Beit Shemesh. US tax-deductible 501(c)(3).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aitz Chaim Kollel Network">
+<meta property="og:title" content="Partner with Aitz Chaim Kollel Network">
+<meta property="og:description" content="Partner in the Torah of over fifty avreichim in Beitar Illit and Beit Shemesh. US tax-deductible 501(c)(3).">
+<meta property="og:image" content="https://aitzchaimkollel.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Partner with Aitz Chaim Kollel Network">
+<meta name="twitter:description" content="Partner in the Torah of over fifty avreichim in Beitar Illit and Beit Shemesh. US tax-deductible 501(c)(3).">
+<meta name="twitter:image" content="https://aitzchaimkollel.org/og.jpg">
+<script>
+(function(){
+  var p = (location.pathname || "/").replace(/\/+$/, "");
+  var m = p.match(/^\/(\d+(?:\.\d+)?)$/);
+  if (m && parseFloat(m[1]) > 0){
+    location.replace("/?amount=" + encodeURIComponent(m[1]) + "&freq=once&tax=only");
+    return;
+  }
+  var mMo = p.match(/^\/(\d+(?:\.\d+)?)\/month$/i);
+  if (mMo && parseFloat(mMo[1]) > 0){
+    location.replace("/?amount=" + encodeURIComponent(mMo[1]) + "&freq=month&tax=only");
+    return;
+  }
+  location.replace("/");
+})();
+</script>
+</head>
+<body></body>
+</html>
