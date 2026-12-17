@@ -1029,8 +1029,70 @@
     });
   });
   syncNed();
-  // The Nedarim card form is the default; #tax opens the US tax receipt tab directly
-  selectTab(location.hash === "#tax" ? "tax" : "ned");
+  // Support optional personalized donor links via URL query params without changing default behavior:
+  // e.g. ?amount=3000&freq=once&tax=only (also supports tab=tax, name, email, phone)
+  (function applyUrlParams(){
+    var initialTab = location.hash === "#tax" ? "tax" : "ned";
+    var taxOnly = false;
+    try {
+      var sp = new URLSearchParams(location.search || "");
+      var qFreq = (sp.get("freq") || "").trim().toLowerCase();
+      if (qFreq === "once" || qFreq === "onetime" || qFreq === "one-time"){
+        currentFreq = "once";
+        freqBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.freq === "once" ? "true" : "false"); });
+        renderTierAmts();
+        if (selectedTier) currentAmount = tierAmount(selectedTier);
+      } else if (qFreq === "month" || qFreq === "monthly"){
+        currentFreq = "month";
+        freqBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.freq === "month" ? "true" : "false"); });
+        renderTierAmts();
+        if (selectedTier) currentAmount = tierAmount(selectedTier);
+      }
+      var qAmtRaw = (sp.get("amount") || "").replace(/[^0-9.]/g, "");
+      if (qAmtRaw){
+        var qAmt = parseFloat(qAmtRaw);
+        if (!isNaN(qAmt) && qAmt > 0){
+          qAmt = Math.round(qAmt * 100) / 100;
+          tiers.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+          selectedTier = null;
+          custom.value = String(qAmt);
+          currentAmount = qAmt;
+          var zAmtEl = document.getElementById("zAmount");
+          if (zAmtEl) zAmtEl.value = String(qAmt);
+        }
+      }
+      var qName = (sp.get("name") || "").trim();
+      var qMail = (sp.get("email") || "").trim();
+      var qPhone = (sp.get("phone") || "").trim();
+      if (qName){
+        var n1 = document.getElementById("nedName"); if (n1) n1.value = qName;
+        var n2 = document.getElementById("zName"); if (n2) n2.value = qName;
+      }
+      if (qMail){ var m1 = document.getElementById("nedMail"); if (m1) m1.value = qMail; }
+      if (qPhone){ var p1 = document.getElementById("nedPhone"); if (p1) p1.value = qPhone; }
+
+      var qTax = (sp.get("tax") || "").trim().toLowerCase();
+      var qOnly = (sp.get("only") || "").trim().toLowerCase();
+      var qTab = (sp.get("tab") || "").trim().toLowerCase();
+      if (qTax === "only" || qTax === "1" || qOnly === "tax"){
+        initialTab = "tax";
+        taxOnly = true;
+      } else if (qTab === "tax"){
+        initialTab = "tax";
+      }
+      if (qFreq || qAmtRaw) build();
+    } catch (e) {}
+
+    selectTab(initialTab);
+    if (taxOnly){
+      var pt = document.querySelector(".paytabs");
+      if (pt) pt.style.display = "none";
+      var pl = document.getElementById("payLabel");
+      if (pl) pl.style.display = "none";
+      if (panelNed) panelNed.hidden = true;
+      if (panelTax) panelTax.style.marginTop = "22px";
+    }
+  })();
 
 </script>
 <script src="https://secured.givingtech.org/Content/js/givingtech-embed.js" async></script>
