@@ -388,6 +388,34 @@
   @media (prefers-reduced-motion:reduce){
     .pay-sheet-dialog,.pay-sheet-spinner{animation:none !important;transform:none}
   }
+
+  /* ===== Nedarim Plus iframe v3 (two steps: details -> payment methods) ===== */
+  #nedDetails[hidden],#nedPayStep[hidden]{display:none !important}
+  #nedPayStep{animation:tabIn .22s ease-out}
+  @media (prefers-reduced-motion:reduce){#nedPayStep{animation:none}}
+  textarea.ned-ta{width:100%;min-height:76px;font-family:"Assistant",Arial,sans-serif;font-size:16px;color:#25292d;background:#fff;border:1px solid #CBCBCB;border-radius:5px;padding:12px 18px;resize:vertical;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+  textarea.ned-ta::placeholder{color:#a7a7ad}
+  textarea.ned-ta:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .ned-methods{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0 0}
+  .ned-methods .nm-l{font-size:12.5px;color:var(--muted)}
+  .pm-badge{display:inline-flex;align-items:center;gap:3px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:600;line-height:1;border:1px solid var(--chip-line);border-radius:5px;padding:5px 9px;background:#fff;color:#111}
+  .pm-badge[hidden]{display:none !important}
+  .pm-badge svg{width:14px;height:14px;display:block}
+  .pm-badge.pm-gpay{font-weight:500;color:#3c4043}
+  .pm-badge.pm-card{font-family:var(--body);font-weight:600;color:#1E2742}
+  .pm-badge.pm-card svg path,.pm-badge.pm-card svg rect{stroke:#1E2742}
+  .ned-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:34px 10px;color:var(--muted);font-size:14px}
+  .ned-loading[hidden]{display:none !important}
+  .ned-loading .ned-spin{border-color:var(--line);border-top-color:var(--gold)}
+  .ned-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:0;border:0;background:none;font-family:var(--body);font-size:14px;color:var(--gold-ink);cursor:pointer;border-bottom:1px solid var(--gold-ink)}
+  .ned-back:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media (prefers-color-scheme:dark){.ned-back{color:var(--gold-bright);border-bottom-color:var(--gold-bright)}}
+  .ned-sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:var(--chip);font-size:14px}
+  .ned-sum b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--pine)}
+  @media (prefers-color-scheme:dark){.ned-sum b{color:var(--gold-bright)}}
+  .ned-sum span{color:var(--muted)}
+  .ned-status{margin:10px 0 0;font-size:13px;line-height:1.5;text-align:center;color:var(--muted)}
+  .ned-status[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -462,7 +490,7 @@
         <span class="field-label" id="payLabel" style="margin-top:28px">Payment method</span>
         <div class="paytabs" role="tablist" aria-labelledby="payLabel">
           <button type="button" class="paytab" role="tab" id="tabNed" aria-selected="true" aria-controls="panelNed" tabindex="0">
-            <span class="pt-t">Card payment</span>
+            <span class="pt-t">Card &amp; digital wallets</span>
             <span class="pt-s">No US receipt</span>
           </button>
           <button type="button" class="paytab" role="tab" id="tabTax" aria-selected="false" aria-controls="panelTax" tabindex="-1">
@@ -538,10 +566,11 @@
 
         <div class="tabpanel" id="panelNed" role="tabpanel" aria-labelledby="tabNed">
           <div id="nedForm">
+           <div id="nedDetails">
             <div class="ned-head">
               <div>
-                <h3 class="ned-title">Give by card</h3>
-                <p class="ned-sub">US dollars · secure form by Nedarim Plus</p>
+                <h3 class="ned-title">Your details</h3>
+                <p class="ned-sub">US dollars · secure payment by Nedarim Plus</p>
               </div>
             </div>
 
@@ -549,31 +578,47 @@
               <div class="nf full"><label for="nedName">Full name:</label><input id="nedName" type="text" maxlength="60" autocomplete="name"></div>
               <div class="nf"><label for="nedMail">Email:</label><input id="nedMail" type="email" maxlength="80" autocomplete="email" inputmode="email"></div>
               <div class="nf"><label for="nedPhone">Phone: <i>(optional)</i></label><input id="nedPhone" type="tel" maxlength="30" autocomplete="tel"></div>
-            </div>
-
-            <div class="ned-card-sep">Card details</div>
-            <div class="ned-frame">
-              <div class="ned-skel" id="nedSkel" aria-hidden="true"><div></div><div></div><div></div></div>
-              <iframe id="NedarimFrame" title="Secure card form · Nedarim Plus" scrolling="no" src="about:blank" allow="payment"></iframe>
-              <p class="ned-slow" id="nedSlow" hidden>The secure form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
+              <div class="nf full"><label for="nedComment">Dedication or comment: <i>(optional)</i></label><textarea id="nedComment" class="ned-ta" maxlength="200" placeholder="For example: in honor of…"></textarea></div>
             </div>
 
             <button type="button" class="donate" id="nedGive" style="margin-top:6px">
               <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
               <span class="ned-spin" id="nedSpin" hidden></span>
-              <span id="nedGiveLabel">Give · $500 / month</span>
+              <span id="nedGiveLabel">Continue to Payment · $500 / month</span>
             </button>
             <p class="ned-err" id="nedErr" role="alert"></p>
 
+            <div class="ned-methods" id="nedMethods" aria-live="polite">
+              <span class="nm-l">Pay with</span>
+              <span class="pm-badge pm-apple" id="nedBadgeApple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M16.37 12.64c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.66-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.51zM14.2 6.2c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>Pay</span>
+              <span class="pm-badge pm-gpay" id="nedBadgeGoogle"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.38-.18-2.03H12v3.84h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.33z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.07v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.07a10 10 0 0 0 0 8.98l3.34-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.82 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.51l3.34 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg>Pay</span>
+              <span class="pm-badge pm-card"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" stroke-width="1.6"/><path d="M3 9.5h18" stroke-width="1.6"/></svg>Card</span>
+            </div>
+            <p class="ned-sub" id="nedMethodsNote" style="text-align:center;margin-top:8px">One-time gifts can be paid with Apple Pay, Google Pay or card.</p>
+
             <p class="secure ned-secure">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
-              Card details go straight to Nedarim Plus’s secure form — never to this page.
+              Payment details are entered in Nedarim Plus’s secure form — never on this page.
             </p>
 
             <div class="ned-note">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.6"/><path d="M12 11v5M12 8h.01" stroke-width="1.8" stroke-linecap="round"/></svg>
               <span>Gifts through this option do not receive a US tax-deductible receipt. Need one? <button type="button" class="ned-switch" id="nedSwitch">Choose US tax receipt</button></span>
             </div>
+           </div>
+
+           <div id="nedPayStep" hidden>
+            <button type="button" class="ned-back" id="nedBackBtn">&#8592; Edit amount or details</button>
+            <div class="ned-sum"><b id="nedSumAmt"></b><span id="nedSumName"></span></div>
+            <div class="ned-frame">
+              <div class="ned-loading" id="nedLoading"><span class="ned-spin"></span><span>Loading secure payment options…</span></div>
+              <!-- Nedarim Plus iframe v3: allow="payment" is required for Apple Pay / Google Pay; never add sandbox -->
+              <iframe id="NedarimFrame" title="Secure payment · Nedarim Plus" allow="payment" scrolling="no"></iframe>
+              <p class="ned-slow" id="nedSlow" hidden>The secure payment form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
+            </div>
+            <p class="ned-status" id="nedStatus" role="status" hidden></p>
+            <p class="ned-err" id="nedPayErr" role="alert"></p>
+           </div>
           </div>
 
           <div class="ned-done" id="nedDone" hidden>
@@ -889,76 +934,173 @@
   }
 
 
-  /* ===== Payment method tabs + Nedarim Plus (live ApiValid) ===== */
+  /* ===== Payment method tabs + Nedarim Plus iframe v3 (live ApiValid) ===== */
   var NED_MOSAD = "7008241";
   var NED_API_VALID = "yxdPYwnXWP";
-  // language=en: English labels; Picture=Hide: hides Nedarim's own badge; style=causematchnew: white 55px rounded inputs
-  var NED_SRC = "https://www.matara.pro/nedarimplus/iframe/?language=en&Picture=Hide&style=causematchnew";
+  // iframe v3 (method 3): the donor picks the payment method inside the iframe (card, Google Pay, Apple Pay).
+  // The address must include www, otherwise the Google Pay window closes immediately.
+  var NED_SRC = "https://www.matara.pro/nedarimplus/iframe/v3/?language=en";
   var tabTax = document.getElementById("tabTax"), tabNed = document.getElementById("tabNed");
   var panelTax = document.getElementById("panelTax"), panelNed = document.getElementById("panelNed");
   var nedFrame = document.getElementById("NedarimFrame");
-  var nedSkel = document.getElementById("nedSkel"), nedSlow = document.getElementById("nedSlow");
+  var nedSlow = document.getElementById("nedSlow"), nedLoading = document.getElementById("nedLoading");
   var nedGive = document.getElementById("nedGive"), nedGiveLabel = document.getElementById("nedGiveLabel");
   var nedSpin = document.getElementById("nedSpin"), nedErr = document.getElementById("nedErr");
+  var nedDetails = document.getElementById("nedDetails"), nedPayStep = document.getElementById("nedPayStep");
+  var nedStatus = document.getElementById("nedStatus"), nedPayErr = document.getElementById("nedPayErr");
   var nedBusy = false, nedLoaded = false, nedReady = false, nedTimer = null;
+  var nedStep = "details";            // "details" | "pay" | "done"
+  var nedPendingStart = null;         // StartPayment payload waiting for the iframe's Ready event
+  var nedSent = null;                 // { amount, freq } of the StartPayment currently shown
+  var nedLastHeight = 0;
 
   function syncNed(){
     if (!nedGiveLabel) return;
     if (!nedBusy){
       nedGiveLabel.textContent = currentAmount > 0
-        ? ("Give · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
+        ? ("Continue to Payment · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
         : "Choose an amount above";
     }
     nedGive.disabled = nedBusy || currentAmount <= 0;
+    var monthly = currentFreq === "month";
+    var apple = document.getElementById("nedBadgeApple");
+    if (apple) apple.hidden = monthly;   // Apple Pay: one-time (Ragil) only
+    var note = document.getElementById("nedMethodsNote");
+    if (note) note.textContent = monthly
+      ? "Monthly gifts can be paid by card or Google Pay."
+      : "One-time gifts can be paid with Apple Pay, Google Pay or card.";
+    // If the amount or frequency changed while the payment step is open, go back so a new StartPayment is sent
+    if (nedStep === "pay" && nedSent && (nedSent.amount !== currentAmount || nedSent.freq !== currentFreq)){
+      showNedDetails(false);
+    }
   }
   function nedPost(data){ if (nedFrame && nedFrame.contentWindow) nedFrame.contentWindow.postMessage(data, "*"); }
 
-  // Set the iframe src and register the message listener ONCE, the first time the tab is opened
+  function setNedHeight(h){
+    if (!(h > 0)) return;
+    nedLastHeight = h;
+    nedFrame.style.height = (h + 15) + "px";
+  }
+  function nedFrameReady(){
+    if (!nedReady){
+      nedReady = true; clearTimeout(nedTimer);
+      if (nedSlow) nedSlow.hidden = true;
+    }
+    if (nedPendingStart){
+      var p = nedPendingStart; nedPendingStart = null;
+      nedPost({ Name: "StartPayment", Value: p });
+    }
+    if (nedStep === "pay") revealNedFrame();
+  }
+  function revealNedFrame(){
+    if (nedLoading) nedLoading.hidden = true;
+    nedFrame.style.visibility = "visible";
+    if (!nedLastHeight) nedFrame.style.height = "480px";
+  }
+
+  // Register the message listener and set the iframe src ONCE per page load
   function loadNedarim(){
     if (nedLoaded) return;
     nedLoaded = true;
     window.addEventListener("message", onNedMessage, false);
-    // Ask for the height on load, and keep asking for a few seconds until Nedarim answers
+    nedFrame.style.visibility = "hidden";
     nedFrame.addEventListener("load", function(){
-      var tries = 0;
-      (function ask(){
-        if (nedReady || tries++ > 12) return;
-        nedPost({ Name: "GetHeight" });
-        setTimeout(ask, 700);
-      })();
+      // Fallback: if the Ready event is missed, treat the loaded frame as ready shortly after
+      setTimeout(function(){ if (!nedReady) nedFrameReady(); }, 1500);
     });
     nedFrame.src = NED_SRC;
-    nedTimer = setTimeout(function(){ if (!nedReady && nedSlow) nedSlow.hidden = false; }, 9000);
   }
   function onNedMessage(event){
     var okOrigin = false;
     try { var h = new URL(event.origin).hostname; okOrigin = (h === "matara.pro" || h === "www.matara.pro"); } catch (e){}
-    if (!okOrigin || !event.data || !event.data.Name) return;
-    if (event.data.Name === "Height"){
-      nedFrame.style.height = (parseInt(event.data.Value, 10) + 15) + "px";
-      nedReady = true; clearTimeout(nedTimer);
-      if (nedSkel) nedSkel.hidden = true;
-      if (nedSlow) nedSlow.hidden = true;
-    } else if (event.data.Name === "TransactionResponse"){
-      setNedBusy(false);
-      var v = event.data.Value || {};
-      if (v.Status === "Error"){
-        nedErr.textContent = v.Message || "The payment could not be completed. Please check your details and try again.";
-      } else {
-        document.getElementById("nedForm").hidden = true;
-        var doneAmt = document.getElementById("nedDoneAmt");
-        if (doneAmt) doneAmt.textContent = currentAmount > 0 ? (fmt(currentAmount) + (currentFreq === "month" ? " / month" : " · one-time")) : "";
-        document.getElementById("nedDone").hidden = false;
-        document.getElementById("nedDone").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+    if (!okOrigin || !event.data || typeof event.data !== "object" || !event.data.Name) return;
+    if (nedFrame && event.source && nedFrame.contentWindow && event.source !== nedFrame.contentWindow) return;
+    var name = event.data.Name, v = event.data.Value;
+    switch (name){
+      case "Ready":
+        nedFrameReady();
+        break;
+      case "Height":
+        var hv = parseInt(v, 10);
+        if (!isNaN(hv) && hv > 0) setNedHeight(hv);
+        if (!nedReady) nedFrameReady();
+        break;
+      case "Back":
+        if (nedStep === "pay") showNedDetails(true);
+        break;
+      case "PaymentMethod":
+        break;
+      case "PendingTransaction":
+        if (nedStatus){
+          nedStatus.textContent = "Waiting for the payment to be approved in the app…";
+          nedStatus.hidden = false;
+        }
+        break;
+      case "WalletCanceled":
+        if (nedStatus){
+          var reason = v && v.Reason ? String(v.Reason) : "";
+          nedStatus.textContent = reason
+            ? "The wallet window could not be opened. Please try again or pay by card."
+            : "The wallet window was closed without payment. You can try again or choose another method.";
+          nedStatus.hidden = false;
+        }
+        break;
+      case "TransactionResponse":
+        v = v || {};
+        if (nedStatus) nedStatus.hidden = true;
+        if (v.Status === "Error"){
+          // The iframe shows the error itself and lets the donor retry; add a gentle note on our side
+          if (nedStep === "pay" && nedPayErr){
+            nedPayErr.textContent = (v.Message ? v.Message + " " : "") + "You can try again or choose another payment method above.";
+          }
+        } else if (v.Status === "OK" || !v.Status){
+          nedStep = "done";
+          setNedBusy(false);
+          document.getElementById("nedForm").hidden = true;
+          var doneAmt = document.getElementById("nedDoneAmt");
+          if (doneAmt) doneAmt.textContent = currentAmount > 0 ? (fmt(currentAmount) + (currentFreq === "month" ? " / month" : " · one-time")) : "";
+          document.getElementById("nedDone").hidden = false;
+          document.getElementById("nedDone").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        break;
     }
   }
   function setNedBusy(on){
     nedBusy = on;
     nedSpin.hidden = !on;
-    nedGiveLabel.textContent = on ? "Processing…" : "";
+    if (on) nedGiveLabel.textContent = "Loading…";
     syncNed();
   }
+  function showNedDetails(scroll){
+    nedStep = "details";
+    nedSent = null;
+    nedPendingStart = null;
+    setNedBusy(false);
+    if (nedPayStep) nedPayStep.hidden = true;
+    if (nedDetails) nedDetails.hidden = false;
+    if (nedStatus) nedStatus.hidden = true;
+    if (nedPayErr) nedPayErr.textContent = "";
+    // Return the iframe to its waiting state so the next StartPayment starts clean
+    if (nedReady) nedPost({ Name: "Reset" });
+    if (scroll && nedDetails) nedDetails.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function showNedPayStep(){
+    nedStep = "pay";
+    if (nedDetails) nedDetails.hidden = true;
+    if (nedPayStep) nedPayStep.hidden = false;
+    if (nedStatus) nedStatus.hidden = true;
+    if (nedPayErr) nedPayErr.textContent = "";
+    if (nedReady && !nedPendingStart){
+      revealNedFrame();
+    } else {
+      if (nedLoading) nedLoading.hidden = false;
+      nedFrame.style.visibility = "hidden";
+      clearTimeout(nedTimer);
+      nedTimer = setTimeout(function(){ if (!nedReady && nedSlow) nedSlow.hidden = false; }, 9000);
+    }
+    nedPayStep.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function selectTab(which, focus){
     var ned = which === "ned";
     tabTax.setAttribute("aria-selected", ned ? "false" : "true");
@@ -984,11 +1126,18 @@
     selectTab("tax");
     tabTax.scrollIntoView({ behavior: "smooth", block: "center" });
   });
+  document.getElementById("nedBackBtn").addEventListener("click", function(){ showNedDetails(true); });
   var nedResize;
   window.addEventListener("resize", function(){
     clearTimeout(nedResize);
     nedResize = setTimeout(function(){ if (nedReady) nedPost({ Name: "GetHeight" }); }, 200);
   });
+
+  function splitName(full){
+    var parts = full.split(/\s+/);
+    if (parts.length < 2) return { first: full, last: "" };
+    return { first: parts[0], last: parts.slice(1).join(" ") };
+  }
 
   nedGive.addEventListener("click", function(){
     if (nedBusy) return;
@@ -996,37 +1145,52 @@
     var name = (document.getElementById("nedName").value || "").trim();
     var mail = (document.getElementById("nedMail").value || "").trim();
     var phone = (document.getElementById("nedPhone").value || "").trim();
+    var comment = (document.getElementById("nedComment").value || "").trim();
     if (currentAmount <= 0){ nedErr.textContent = "Please choose an amount above."; return; }
     if (!name){ nedErr.textContent = "Please enter your name."; document.getElementById("nedName").focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(mail)){ nedErr.textContent = "Please enter a valid email address."; document.getElementById("nedMail").focus(); return; }
-    if (!nedReady){ nedErr.textContent = "The secure card form is still loading. Please try again in a moment."; return; }
+    if (/https?:|www\.|<img|src=/i.test(comment)){ nedErr.textContent = "Please remove links from the dedication or comment."; document.getElementById("nedComment").focus(); return; }
+    loadNedarim();
     setNedBusy(true);
-    nedPost({
-      Name: "FinishTransaction2",
-      Value: {
-        Mosad: NED_MOSAD,
-        ApiValid: NED_API_VALID,
-        PaymentType: currentFreq === "month" ? "HK" : "Ragil",
-        Currency: "2",
-        Zeout: "",
-        FirstName: name,
-        LastName: "",
-        Street: "",
-        City: "",
-        Phone: phone,
-        Mail: mail,
-        Amount: String(currentAmount),
-        Tashlumim: currentFreq === "month" ? "" : "1",
-        Groupe: "",
-        Comment: "Aitz Chaim Kollel Network · " + (currentFreq === "month" ? "monthly" : "one-time") + " · website",
-        Param1: "",
-        Param2: "",
-        ForceUpdateMatching: "",
-        CallBack: "",
-        CallBackMailError: "",
-        Tokef: ""
-      }
-    });
+    var nm = splitName(name);
+    var base = "Aitz Chaim Kollel Network · " + (currentFreq === "month" ? "monthly" : "one-time") + " · website";
+    var payload = {
+      Mosad: NED_MOSAD,
+      ApiValid: NED_API_VALID,
+      PaymentType: currentFreq === "month" ? "HK" : "Ragil",
+      Currency: "2",
+      Amount: String(currentAmount),
+      Tashlumim: currentFreq === "month" ? "" : "1",
+      FirstName: nm.first,
+      LastName: nm.last,
+      Zeout: "",
+      Street: "",
+      City: "",
+      Phone: phone,
+      Mail: mail,
+      Groupe: "",
+      Comment: (base + (comment ? " · " + comment : "")).slice(0, 300),
+      Param1: "",
+      Param2: "",
+      CallBack: "",
+      CallBackMailError: "",
+      ThirdPartyReceipt: "",
+      ForceUpdateMatching: "",
+      Day: "",
+      StartFrom: "",
+      Tokef: "",
+      Methods: ""
+    };
+    nedSent = { amount: currentAmount, freq: currentFreq };
+    document.getElementById("nedSumAmt").textContent = fmt(currentAmount) + (currentFreq === "month" ? " / month" : " · one-time");
+    document.getElementById("nedSumName").textContent = name;
+    if (nedReady){
+      nedPendingStart = null;
+      nedPost({ Name: "StartPayment", Value: payload });
+    } else {
+      nedPendingStart = payload;   // sent as soon as the iframe signals Ready
+    }
+    showNedPayStep();
   });
   syncNed();
   // Support optional personalized donor links via URL query params without changing default behavior:
