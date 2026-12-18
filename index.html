@@ -533,8 +533,8 @@
 
         <span class="field-label" id="freqLabel">Frequency</span>
         <div class="freq" role="group" aria-labelledby="freqLabel">
-          <button type="button" data-freq="once" aria-pressed="false">One-time</button>
-          <button type="button" data-freq="month" aria-pressed="true">Monthly</button>
+          <button type="button" data-freq="once" aria-pressed="true">One-time</button>
+          <button type="button" data-freq="month" aria-pressed="false">Monthly</button>
         </div>
 
         <span class="field-label" id="tierLabel">Choose your partnership</span>
@@ -578,9 +578,9 @@
         </div>
 
         <div class="tabpanel" id="panelTax" role="tabpanel" aria-labelledby="tabTax" hidden>
-        <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=500&amp;xEnableRecurring=1&amp;xIntervalType=Month&amp;xIntervalCount=1&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html%3Fmo%3D1" target="_blank" rel="noopener noreferrer">
+        <a class="donate" id="donateBtn" href="https://secure.cardknox.com/baisshalom?xcustom04=Aitz%20Chaim%20Kollel%20Network&amp;xAmount=6000&amp;xRedirectURL=https%3A%2F%2Faitzchaimkollel.org%2Fthank-you.html" target="_blank" rel="noopener noreferrer">
           <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span id="donateLabel">Partner · $500 / month</span>
+          <span id="donateLabel">Partner · $6,000</span>
         </a>
 
         <p class="secure">
@@ -764,7 +764,7 @@
   var btn = document.getElementById("donateBtn");
   var label = document.getElementById("donateLabel");
 
-  var currentFreq = "month";   // "once" or "month"
+  var currentFreq = "once";    // "once" or "month"
   var selectedTier = document.querySelector('.tier[aria-pressed="true"]');
 
   function fmt(n){ return "$" + Number(n).toLocaleString("en-US"); }
