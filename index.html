@@ -420,6 +420,18 @@
   /* ===== UX polish (18.12.2026): compact mobile layout, compact fields, device-aware wallets ===== */
   .ned-more-toggle{margin:0}
   .ned-grid-amount{gap:0;margin:0 0 6px}
+  /* Optional donor name / email (18.12.2026): never required; blank = anonymous */
+  .ned-donor{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0 0 2px}
+  .ned-donor .nf input{height:46px;padding:0 14px}
+  .ned-donor .nf input.ned-invalid{border-color:#C0503C}
+  .ned-donor-hint{grid-column:1 / -1;margin:0 0 0 2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+  .ned-donor-err{grid-column:1 / -1;margin:0 0 0 2px;font-size:12.5px;line-height:1.4;color:#C0503C}
+  .ned-donor-err:empty{display:none}
+  .ned-sr{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (prefers-color-scheme:dark){.ned-donor .nf input.ned-invalid{border-color:#E39383}.ned-donor-err{color:#E39383}}
+  @media (max-width:640px){.ned-donor{grid-template-columns:1fr;gap:8px}.ned-donor .nf input{height:46px}}
+  .ned-done .ned-done-mail{margin:6px 0 0;font-size:13.5px}
+  .ned-done .ned-done-mail[hidden]{display:none !important}
   /* Device-specific wallet name + icon on the Nedarim tab (18.12.2026) */
   .paytab .pt-t-ned{display:inline-flex;align-items:center;gap:6px;max-width:100%}
   .pt-ico{width:17px;height:17px;flex:0 0 auto;display:block}
@@ -633,7 +645,13 @@
         <div class="tabpanel" id="panelNed" role="tabpanel" aria-labelledby="tabNed">
           <div id="nedForm">
            <div id="nedDetails">
-            <!-- Amount-only flow (18.12.2026): no name / email / phone before payment; Nedarim collects what it needs -->
+            <!-- Optional donor details (18.12.2026): name / email are optional; blank = anonymous gift -->
+            <div class="ned-donor" id="nedDonorFields">
+              <div class="nf"><label class="ned-sr" for="donorName">Full name (optional)</label><input id="donorName" name="donorName" type="text" maxlength="60" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Full name (optional)"></div>
+              <div class="nf"><label class="ned-sr" for="donorEmail">Email for receipt (optional)</label><input id="donorEmail" name="donorEmail" type="email" maxlength="80" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Email for receipt (optional)" aria-describedby="nedDonorHint nedDonorErr"></div>
+              <p class="ned-donor-hint" id="nedDonorHint">Optional — leave blank to give anonymously</p>
+              <p class="ned-donor-err" id="nedDonorErr" role="alert"></p>
+            </div>
             <div class="ned-grid ned-grid-amount">
               <div class="nf full ned-more-toggle"><button type="button" class="ned-more" id="nedMoreBtn" aria-expanded="false" aria-controls="nedCommentWrap">+ Add a dedication</button></div>
               <div class="nf full" id="nedCommentWrap" hidden><label for="nedComment">Dedication or comment <i>(optional)</i></label><textarea id="nedComment" class="ned-ta" maxlength="200" placeholder="For example: in honor of…"></textarea></div>
@@ -652,7 +670,6 @@
               <span class="pm-badge pm-gpay" id="nedBadgeGoogle"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.38-.18-2.03H12v3.84h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.33z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.07v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.07a10 10 0 0 0 0 8.98l3.34-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.82 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.51l3.34 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg>Pay</span>
               <span class="pm-badge pm-card"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" stroke-width="1.6"/><path d="M3 9.5h18" stroke-width="1.6"/></svg>Card</span>
             </div>
-            <p class="ned-sub" id="nedMethodsNote" style="text-align:center;margin-top:8px">One-time gifts can be paid with Apple Pay, Google Pay or card.</p>
 
             <p class="secure ned-secure">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -679,9 +696,10 @@
 
           <div class="ned-done" id="nedDone" hidden>
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Thank you</h3>
-            <p>Your partnership in Torah has been received.</p>
+            <h3 id="nedDoneTitle">Thank you</h3>
+            <p id="nedDoneMsg">Your partnership in Torah has been received.</p>
             <p class="ned-done-amt" id="nedDoneAmt"></p>
+            <p class="ned-done-mail" id="nedDoneMail" hidden></p>
             <div class="ned-bracha">
               <p class="ned-bracha-en">May the merit of supporting Torah learning bring you and your family bracha, hatzlacha, health and nachas.</p>
               <p class="ned-bracha-he" lang="he" dir="rtl">יהי רצון שזכות התורה תעמוד לכם ולכל בני ביתכם לברכה והצלחה, בריאות ונחת.</p>
@@ -1058,10 +1076,6 @@
       if (iG) iG.toggleAttribute("hidden", nedAppleDevice);
       if (iC) iC.toggleAttribute("hidden", !cardOnly);
     }
-    var note = document.getElementById("nedMethodsNote");
-    if (note) note.textContent = methods === "Card"
-      ? "Monthly gifts on Apple devices are paid by card."
-      : (methods.indexOf("ApplePay") >= 0 ? "One-time gifts can be paid with Apple Pay or card." : (monthly ? "Monthly gifts can be paid with Google Pay or card." : "One-time gifts can be paid with Google Pay or card."));
     // If the amount or frequency changed while the payment step is open, go back so a new StartPayment is sent
     if (nedStep === "pay" && nedSent && (nedSent.amount !== currentAmount || nedSent.freq !== currentFreq)){
       showNedDetails(false);
@@ -1152,6 +1166,7 @@
           document.getElementById("nedForm").hidden = true;
           var doneAmt = document.getElementById("nedDoneAmt");
           if (doneAmt) doneAmt.textContent = currentAmount > 0 ? (fmt(currentAmount) + (currentFreq === "month" ? " / month" : " · one-time")) : "";
+          showNedThanks();
           document.getElementById("nedDone").hidden = false;
           document.getElementById("nedDone").scrollIntoView({ behavior: "smooth", block: "center" });
         }
@@ -1233,6 +1248,18 @@
     nedResize = setTimeout(function(){ if (nedReady) nedPost({ Name: "GetHeight" }); }, 200);
   });
 
+  // Donor details actually sent in the last StartPayment (used for the Thank You screen)
+  var nedDonorSent = { name: "", mail: "" };
+  function donorField(id){ var el = document.getElementById(id); return el ? (el.value || "").trim() : ""; }
+  function showNedThanks(){
+    var t = document.getElementById("nedDoneTitle"), m = document.getElementById("nedDoneMail");
+    var nm = (nedDonorSent.name || "").trim(), ml = (nedDonorSent.mail || "").trim();
+    if (t) t.textContent = nm ? ("Thank you, " + nm) : "Thank you";
+    if (m){
+      if (ml){ m.textContent = "A receipt will be sent to " + ml + "."; m.hidden = false; }
+      else { m.textContent = ""; m.hidden = true; }
+    }
+  }
   function splitName(full){
     var parts = full.split(/\s+/);
     if (parts.length < 2) return { first: full, last: "" };
@@ -1242,9 +1269,21 @@
   nedGive.addEventListener("click", function(){
     if (nedBusy) return;
     nedErr.textContent = "";
-    var name = nedUrlDonor.name, mail = nedUrlDonor.mail, phone = nedUrlDonor.phone;
+    var nameEl = document.getElementById("donorName"), mailEl = document.getElementById("donorEmail");
+    var donorErr = document.getElementById("nedDonorErr");
+    if (donorErr) donorErr.textContent = "";
+    if (mailEl){ mailEl.classList.remove("ned-invalid"); mailEl.removeAttribute("aria-invalid"); }
+    // Optional fields: blank = anonymous. Only a clearly malformed (non-empty) email is flagged.
+    var name = nameEl ? donorField("donorName") : nedUrlDonor.name;
+    var mail = mailEl ? donorField("donorEmail") : nedUrlDonor.mail;
+    var phone = nedUrlDonor.phone;
     var comment = (document.getElementById("nedComment").value || "").trim();
     if (currentAmount <= 0){ nedErr.textContent = "Please choose an amount above."; return; }
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){
+      if (donorErr) donorErr.textContent = "Please check the email address, or leave it blank to give anonymously.";
+      if (mailEl){ mailEl.classList.add("ned-invalid"); mailEl.setAttribute("aria-invalid", "true"); mailEl.focus(); }
+      return;
+    }
     if (/https?:|www\.|<img|src=/i.test(comment)){ nedErr.textContent = "Please remove links from the dedication or comment."; document.getElementById("nedComment").focus(); return; }
     loadNedarim();
     setNedBusy(true);
@@ -1263,6 +1302,7 @@
       Street: "",
       City: "",
       Phone: phone,
+      ClientName: name,
       Mail: mail,
       Groupe: "",
       Comment: (base + (comment ? " · " + comment : "")).slice(0, 300),
@@ -1278,6 +1318,7 @@
       Methods: nedMethodsFor(currentFreq)
     };
     nedSent = { amount: currentAmount, freq: currentFreq };
+    nedDonorSent = { name: name, mail: mail };
     if (nedReady){
       nedPendingStart = null;
       nedPost({ Name: "StartPayment", Value: payload });
@@ -1286,6 +1327,13 @@
     }
     showNedPayStep();
   });
+  (function(){
+    var me = document.getElementById("donorEmail");
+    if (me) me.addEventListener("input", function(){
+      me.classList.remove("ned-invalid"); me.removeAttribute("aria-invalid");
+      var de = document.getElementById("nedDonorErr"); if (de) de.textContent = "";
+    });
+  })();
   syncNed();
   // Support optional personalized donor links via URL query params without changing default behavior:
   // e.g. ?amount=3000&freq=once&tax=only (also supports tab=tax, name, email, phone)
@@ -1324,9 +1372,10 @@
       var qPhone = (sp.get("phone") || "").trim();
       if (qName){
         nedUrlDonor.name = qName;
+        var dnEl = document.getElementById("donorName"); if (dnEl && !dnEl.value) dnEl.value = qName;
         var n2 = document.getElementById("zName"); if (n2) n2.value = qName;
       }
-      if (qMail) nedUrlDonor.mail = qMail;
+      if (qMail){ nedUrlDonor.mail = qMail; var dmEl = document.getElementById("donorEmail"); if (dmEl && !dmEl.value) dmEl.value = qMail; }
       if (qPhone) nedUrlDonor.phone = qPhone;
 
       var qTax = (sp.get("tax") || "").trim().toLowerCase();
