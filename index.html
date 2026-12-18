@@ -687,7 +687,7 @@
               <div class="ned-loading" id="nedLoading"><span class="ned-spin"></span><span>Loading secure payment options…</span></div>
               <!-- Nedarim Plus iframe v3: allow="payment" is required for Apple Pay / Google Pay; never add sandbox -->
               <iframe id="NedarimFrame" title="Secure payment · Nedarim Plus" allow="payment" scrolling="no"></iframe>
-              <p class="ned-slow" id="nedSlow" hidden>The secure payment form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
+              <p class="ned-slow" id="nedSlow" hidden>The secure payment form is taking a moment. You can also <a href="https://www.matara.pro/nedarimplus/online/?mosad=7008241&amp;NormalDefault=1&amp;Groupe=%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%94%D7%97%D7%96%D7%A7%D7%AA%20%D7%94%D7%AA%D7%95%D7%A8%D7%94&amp;GroupeLock=1&amp;OnlyDollar=1&amp;Language=en" target="_blank" rel="noopener noreferrer">give on Nedarim Plus’s own page</a>.</p>
             </div>
             <p class="ned-status" id="nedStatus" role="status" hidden></p>
             <p class="ned-err" id="nedPayErr" role="alert"></p>
@@ -1112,8 +1112,14 @@
     window.addEventListener("message", onNedMessage, false);
     nedFrame.style.visibility = "hidden";
     nedFrame.addEventListener("load", function(){
-      // Fallback: if the Ready event is missed, treat the loaded frame as ready shortly after
-      setTimeout(function(){ if (!nedReady) nedFrameReady(); }, 1500);
+      // Only treat the iframe as ready when matara.pro posts Ready/Height.
+      // If load finishes (e.g. a 403/network error page) without Ready, show the direct fallback link instead of revealing an error page.
+      setTimeout(function(){
+        if (!nedReady && nedStep === "pay"){
+          if (nedLoading) nedLoading.hidden = true;
+          if (nedSlow) nedSlow.hidden = false;
+        }
+      }, 4000);
     });
     nedFrame.src = NED_SRC;
   }
@@ -1204,7 +1210,7 @@
       if (nedLoading) nedLoading.hidden = false;
       nedFrame.style.visibility = "hidden";
       clearTimeout(nedTimer);
-      nedTimer = setTimeout(function(){ if (!nedReady && nedSlow) nedSlow.hidden = false; }, 9000);
+      nedTimer = setTimeout(function(){ if (!nedReady){ if (nedLoading) nedLoading.hidden = true; if (nedSlow) nedSlow.hidden = false; } }, 7000);
     }
     nedPayStep.scrollIntoView({ behavior: "smooth", block: "start" });
   }
