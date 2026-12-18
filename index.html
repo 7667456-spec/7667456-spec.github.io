@@ -418,7 +418,15 @@
   .ned-status[hidden]{display:none !important}
 
   /* ===== UX polish (18.12.2026): compact mobile layout, compact fields, device-aware wallets ===== */
-  .ned-more-toggle{margin:-4px 0 -2px}
+  .ned-more-toggle{margin:0}
+  .ned-grid-amount{gap:0;margin:0 0 6px}
+  /* Device-specific wallet name + icon on the Nedarim tab (18.12.2026) */
+  .paytab .pt-t-ned{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+  .pt-ico{width:17px;height:17px;flex:0 0 auto;display:block}
+  .pt-ico[hidden]{display:none !important}
+  .pt-ico-google{background:#fff;border-radius:50%;padding:1.5px;box-sizing:border-box}
+  @media (max-width:640px){.paytab .pt-t-ned{gap:5px;justify-content:center;white-space:nowrap}.pt-ico{width:16px;height:16px}}
+  @media (max-width:360px){.paytab .pt-t-ned{font-size:13.5px}.pt-ico{width:15px;height:15px}}
   .ned-more-toggle[hidden],#nedCommentWrap[hidden]{display:none !important}
   .ned-more{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0;background:none;font-family:var(--body);font-size:14.5px;color:var(--gold-ink);cursor:pointer;border-bottom:0}
   .ned-more:hover{color:var(--gold)}
@@ -463,7 +471,10 @@
     .nf input{height:50px}
     .ned-methods{margin-top:12px}
     .ned-note{margin-top:14px;padding-top:12px}
-    #nedGive{font-size:19px;padding-left:10px;padding-right:10px}
+    #nedGive{font-size:18px;padding-left:10px;padding-right:10px}
+    #nedGiveLabel{white-space:nowrap !important}
+    @media (max-width:360px){#nedGive{font-size:15px;letter-spacing:0}}
+    @media (max-width:330px){#nedGive{font-size:14px}}
     #nedGive .lock{display:none}
     #nedGiveLabel{text-wrap:balance}
   }
@@ -545,7 +556,7 @@
         <span class="field-label" id="payLabel" style="margin-top:28px">Payment method</span>
         <div class="paytabs" role="tablist" aria-labelledby="payLabel">
           <button type="button" class="paytab" role="tab" id="tabNed" aria-selected="true" aria-controls="panelNed" tabindex="0">
-            <span class="pt-t">Card &amp; digital wallets</span>
+            <span class="pt-t pt-t-ned"><svg class="pt-ico pt-ico-apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.37 12.64c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.66-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.51zM14.2 6.2c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg><svg class="pt-ico pt-ico-google" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.38-.18-2.03H12v3.84h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.33z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.07v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.07a10 10 0 0 0 0 8.98l3.34-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.82 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.51l3.34 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg><svg class="pt-ico pt-ico-card" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" hidden><rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/></svg><span id="nedTabText">Apple Pay &amp; Card</span></span>
             <span class="pt-s">No US receipt</span>
           </button>
           <button type="button" class="paytab" role="tab" id="tabTax" aria-selected="false" aria-controls="panelTax" tabindex="-1">
@@ -622,17 +633,8 @@
         <div class="tabpanel" id="panelNed" role="tabpanel" aria-labelledby="tabNed">
           <div id="nedForm">
            <div id="nedDetails">
-            <div class="ned-head">
-              <div>
-                <h3 class="ned-title">Your details</h3>
-                <p class="ned-sub">US dollars · secure payment by Nedarim Plus</p>
-              </div>
-            </div>
-
-            <div class="ned-grid">
-              <div class="nf full"><label for="nedName">Full name</label><input id="nedName" type="text" maxlength="60" autocomplete="name" autocapitalize="words" enterkeyhint="next"></div>
-              <div class="nf"><label for="nedMail">Email</label><input id="nedMail" type="email" maxlength="80" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>
-              <div class="nf"><label for="nedPhone">Phone</label><input id="nedPhone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" enterkeyhint="done"></div>
+            <!-- Amount-only flow (18.12.2026): no name / email / phone before payment; Nedarim collects what it needs -->
+            <div class="ned-grid ned-grid-amount">
               <div class="nf full ned-more-toggle"><button type="button" class="ned-more" id="nedMoreBtn" aria-expanded="false" aria-controls="nedCommentWrap">+ Add a dedication</button></div>
               <div class="nf full" id="nedCommentWrap" hidden><label for="nedComment">Dedication or comment <i>(optional)</i></label><textarea id="nedComment" class="ned-ta" maxlength="200" placeholder="For example: in honor of…"></textarea></div>
             </div>
@@ -640,7 +642,7 @@
             <button type="button" class="donate" id="nedGive" style="margin-top:6px">
               <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-width="1.6" stroke-linecap="round"/></svg>
               <span class="ned-spin" id="nedSpin" hidden></span>
-              <span id="nedGiveLabel">Continue to Payment · $500 / month</span>
+              <span id="nedGiveLabel">Pay by Card · $500/mo</span>
             </button>
             <p class="ned-err" id="nedErr" role="alert"></p>
 
@@ -1007,6 +1009,8 @@
   var nedPendingStart = null;         // StartPayment payload waiting for the iframe's Ready event
   var nedSent = null;                 // { amount, freq } of the StartPayment currently shown
   var nedLastHeight = 0;
+  // Donor details passed in a personalized link (?name=...&email=...&phone=...) are forwarded to Nedarim; otherwise empty
+  var nedUrlDonor = { name: "", mail: "", phone: "" };
 
   // Apple devices (iPhone / iPad / iPod, iPadOS desktop mode, Safari on Mac): Apple Pay + card.
   // Everything else (Android, Windows, Chrome/Firefox/Edge on Mac...): Google Pay + card.
@@ -1030,20 +1034,30 @@
     if (!nedGiveLabel) return;
     if (!nedBusy){
       nedGiveLabel.textContent = currentAmount > 0
-        ? ("Continue to Payment · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
+        ? ("Pay by Card · " + fmt(currentAmount) + (currentFreq === "month" ? "/mo" : ""))
         : "Choose an amount above";
     }
     nedGive.disabled = nedBusy || currentAmount <= 0;
     var monthly = currentFreq === "month";
     var methods = nedMethodsFor(currentFreq);
     if (!nedBusy && currentAmount > 0){
-      var wallet = methods.indexOf("ApplePay") >= 0 ? "Apple\u00a0Pay / Card" : (methods.indexOf("GooglePay") >= 0 ? "Google\u00a0Pay / Card" : "Card");
-      nedGiveLabel.textContent = "Continue to " + wallet + " · " + fmt(currentAmount) + (monthly ? "/mo" : "");
+      var verb = methods.indexOf("ApplePay") >= 0 ? "Pay with Apple\u00a0Pay / Card" : (methods.indexOf("GooglePay") >= 0 ? "Pay with Google\u00a0Pay / Card" : "Pay by Card");
+      nedGiveLabel.textContent = verb + " · " + fmt(currentAmount) + (monthly ? "/mo" : "");
     }
     var apple = document.getElementById("nedBadgeApple");
     var google = document.getElementById("nedBadgeGoogle");
     if (apple) apple.hidden = methods.indexOf("ApplePay") < 0;
     if (google) google.hidden = methods.indexOf("GooglePay") < 0;
+    // Tab label: Apple one-time = Apple Pay & Card; Apple monthly = Credit Card; other devices = Google Pay & Card
+    var tabText = document.getElementById("nedTabText");
+    if (tabText){
+      var cardOnly = methods === "Card";
+      tabText.textContent = cardOnly ? "Credit Card" : (nedAppleDevice ? "Apple Pay & Card" : "Google Pay & Card");
+      var iA = document.querySelector("#tabNed .pt-ico-apple"), iG = document.querySelector("#tabNed .pt-ico-google"), iC = document.querySelector("#tabNed .pt-ico-card");
+      if (iA) iA.toggleAttribute("hidden", cardOnly || !nedAppleDevice);
+      if (iG) iG.toggleAttribute("hidden", nedAppleDevice);
+      if (iC) iC.toggleAttribute("hidden", !cardOnly);
+    }
     var note = document.getElementById("nedMethodsNote");
     if (note) note.textContent = methods === "Card"
       ? "Monthly gifts on Apple devices are paid by card."
@@ -1228,17 +1242,13 @@
   nedGive.addEventListener("click", function(){
     if (nedBusy) return;
     nedErr.textContent = "";
-    var name = (document.getElementById("nedName").value || "").trim();
-    var mail = (document.getElementById("nedMail").value || "").trim();
-    var phone = (document.getElementById("nedPhone").value || "").trim();
+    var name = nedUrlDonor.name, mail = nedUrlDonor.mail, phone = nedUrlDonor.phone;
     var comment = (document.getElementById("nedComment").value || "").trim();
     if (currentAmount <= 0){ nedErr.textContent = "Please choose an amount above."; return; }
-    if (!name){ nedErr.textContent = "Please enter your name."; document.getElementById("nedName").focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(mail)){ nedErr.textContent = "Please enter a valid email address."; document.getElementById("nedMail").focus(); return; }
     if (/https?:|www\.|<img|src=/i.test(comment)){ nedErr.textContent = "Please remove links from the dedication or comment."; document.getElementById("nedComment").focus(); return; }
     loadNedarim();
     setNedBusy(true);
-    var nm = splitName(name);
+    var nm = name ? splitName(name) : { first: "", last: "" };
     var base = "Aitz Chaim Kollel Network · " + (currentFreq === "month" ? "monthly" : "one-time") + " · website";
     var payload = {
       Mosad: NED_MOSAD,
@@ -1313,11 +1323,11 @@
       var qMail = (sp.get("email") || "").trim();
       var qPhone = (sp.get("phone") || "").trim();
       if (qName){
-        var n1 = document.getElementById("nedName"); if (n1) n1.value = qName;
+        nedUrlDonor.name = qName;
         var n2 = document.getElementById("zName"); if (n2) n2.value = qName;
       }
-      if (qMail){ var m1 = document.getElementById("nedMail"); if (m1) m1.value = qMail; }
-      if (qPhone){ var p1 = document.getElementById("nedPhone"); if (p1) p1.value = qPhone; }
+      if (qMail) nedUrlDonor.mail = qMail;
+      if (qPhone) nedUrlDonor.phone = qPhone;
 
       var qTax = (sp.get("tax") || "").trim().toLowerCase();
       var qOnly = (sp.get("only") || "").trim().toLowerCase();
