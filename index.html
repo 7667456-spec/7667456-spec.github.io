@@ -726,7 +726,7 @@
       </div>
     </section>
 
-    <p class="note" id="noteTax" hidden>You'll be taken to our secure payment page to complete your partnership. A tax-deductible receipt is emailed to you once it's processed.</p>
+    <p class="note" id="noteTax" hidden>Secure checkout opens right here on this page. A tax-deductible receipt is emailed to you once it's processed.</p>
     <p class="trust" id="trustTax" hidden>A US tax-deductible 501(c)(3) · Congregation Bais Shalom · EIN 46-4301263</p>
   </div>
 </main>
@@ -794,12 +794,42 @@
     });
   }
 
+  // Donor details forwarded to the Bais Shalom (Cardknox) form, which prefills any
+  // field whose name is passed in the query string. Name/email come from the existing
+  // optional fields on the Nedarim tab (if filled), otherwise from the personal-link
+  // URL params; phone and address come from URL params only. Empty values are omitted.
+  function urlParam(key){
+    try { return (new URLSearchParams(location.search || "").get(key) || "").trim(); } catch (e) { return ""; }
+  }
+  function fieldValue(id){
+    var el = document.getElementById(id);
+    return el ? (el.value || "").trim() : "";
+  }
+  function donorPrefillParams(){
+    var pairs = [
+      ["xBillLastName", fieldValue("donorName") || urlParam("name")],
+      ["xEmail",        fieldValue("donorEmail") || urlParam("email")],
+      ["xBillPhone",    urlParam("phone")],
+      ["xBillStreet",   urlParam("street")],
+      ["xBillCity",     urlParam("city")],
+      ["xBillState",    urlParam("state")],
+      ["xBillZip",      urlParam("zip")]
+    ];
+    var out = "";
+    pairs.forEach(function(p){
+      var v = (p[1] || "").trim();
+      if (v) out += "&" + p[0] + "=" + encodeURIComponent(v);
+    });
+    return out;
+  }
+
   function build(){
     var url = BASE + "?xcustom04=" + encodeURIComponent(CAMPAIGN);
     if (currentAmount > 0) url += "&xAmount=" + currentAmount;
     if (currentFreq === "month"){
       url += "&xEnableRecurring=1&xIntervalType=Month&xIntervalCount=1";
     }
+    url += donorPrefillParams();
     if (THANK_YOU_URL && THANK_YOU_URL.indexOf("example.com") === -1){
       // Mark monthly gifts in our OWN return URL — Cardknox does not echo the
       // recurring flag back, so this is how the thank-you page & alert email know.
@@ -811,6 +841,7 @@
       ? ("Partner · " + fmt(currentAmount) + (currentFreq === "month" ? " / month" : ""))
       : "Choose your partnership";
     if (typeof syncNed === "function") syncNed();
+    schedulePayPreload();
   }
 
   var payStatePushed = false;
@@ -820,15 +851,59 @@
   function payAmountLabel(){
     return fmt(currentAmount) + (currentFreq === "month" ? " / month" : " one-time");
   }
+  // Preload the Cardknox form in the hidden #payFrame while the donor is on the
+  // US tax receipt tab, so the payment sheet opens with the form already loaded.
+  var payPreloadedUrl = "";      // URL currently loaded (or loading) in #payFrame
+  var payPreloadDone = false;    // true once that URL finished loading
+  var payPreloadTimer = null;
+  function taxTabShown(){
+    var p = document.getElementById("panelTax");
+    return !!p && !p.hidden;
+  }
+  function payPanelIsOpen(){
+    var p = document.getElementById("payPanel");
+    return !!p && !p.hidden;
+  }
+  function preloadPayFrame(){
+    clearTimeout(payPreloadTimer);
+    if (payPanelIsOpen() || !taxTabShown() || currentAmount <= 0) return;
+    build();
+    var url = btn.href;
+    if (payPreloadedUrl === url) return;   // already loaded / loading this exact form
+    var frame = document.getElementById("payFrame");
+    payPreloadedUrl = url;
+    payPreloadDone = false;
+    frame.src = url;
+  }
+  function schedulePayPreload(){
+    if (payPanelIsOpen() || !taxTabShown()) return;
+    clearTimeout(payPreloadTimer);
+    payPreloadTimer = setTimeout(preloadPayFrame, 400);
+  }
+  // Name / email typed on the page change the Cardknox URL: refresh the preload.
+  ["donorName", "donorEmail"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", schedulePayPreload);
+  });
+
   function openPayPanel(){
     if (currentAmount <= 0) return;
+    clearTimeout(payPreloadTimer);
+    build();   // pick up the latest name / email
     var panel = document.getElementById("payPanel");
     var frame = document.getElementById("payFrame");
     var loader = document.getElementById("payLoader");
     var amtEl = document.getElementById("paySheetAmount");
     if (amtEl) amtEl.textContent = payAmountLabel();
-    if (loader) loader.hidden = false;
-    frame.src = btn.href;
+    if (payPreloadedUrl === btn.href && (frame.getAttribute("src") || "") !== "about:blank"){
+      // Already preloaded: keep it; hide the loader only if it finished loading.
+      if (loader) loader.hidden = payPreloadDone;
+    } else {
+      if (loader) loader.hidden = false;
+      payPreloadedUrl = btn.href;
+      payPreloadDone = false;
+      frame.src = btn.href;
+    }
     panel.hidden = false;
     payLastFocus = document.activeElement;
     payScrollY = window.scrollY || 0;
@@ -850,8 +925,11 @@
     var frame = document.getElementById("payFrame");
     var loader = document.getElementById("payLoader");
     frame.src = "about:blank";
+    payPreloadedUrl = "";
+    payPreloadDone = false;
     if (loader) loader.hidden = false;
     panel.hidden = true;
+    schedulePayPreload();   // ready again if the donor is still on the US tax receipt tab
     document.body.classList.remove("pay-open");
     document.body.style.top = "";
     window.scrollTo(0, payScrollY);
@@ -887,6 +965,7 @@
     var frame = document.getElementById("payFrame");
     var src = frame && (frame.getAttribute("src") || frame.src || "");
     if (!src || src === "about:blank" || /about:blank/.test(src)) return;
+    payPreloadDone = true;
     var loader = document.getElementById("payLoader");
     if (loader) loader.hidden = true;
   });
@@ -1241,6 +1320,7 @@
     document.getElementById("noteTax").hidden = ned;
     document.getElementById("trustTax").hidden = ned;
     if (ned) loadNedarim();
+    else if (typeof preloadPayFrame === "function") preloadPayFrame();
     if (focus) (ned ? tabNed : tabTax).focus();
   }
   tabTax.addEventListener("click", function(){ selectTab("tax"); });
