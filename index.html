@@ -449,6 +449,8 @@
   @media (max-width:640px){.ned-donor{grid-template-columns:1fr;gap:8px}.ned-donor .nf input{height:46px}}
   .ned-done .ned-done-mail{margin:6px 0 0;font-size:13.5px}
   .ned-done .ned-done-mail[hidden]{display:none !important}
+  .ned-done .ned-done-stmt{margin:12px auto 0;max-width:40ch;font-size:13.5px;line-height:1.55}
+  .ned-done .ned-done-stmt b{font-weight:500;color:var(--ink)}
   /* Device-specific wallet name + icon on the Nedarim tab (18.12.2026) */
   .paytab .pt-t-ned{display:inline-flex;align-items:center;gap:6px;max-width:100%}
   .pt-ico{width:17px;height:17px;flex:0 0 auto;display:block}
@@ -717,6 +719,7 @@
             <p id="nedDoneMsg">Your partnership in Torah has been received.</p>
             <p class="ned-done-amt" id="nedDoneAmt"></p>
             <p class="ned-done-mail" id="nedDoneMail" hidden></p>
+            <p class="ned-done-stmt" id="nedDoneStmt">Your card statement will show this charge as <b>Zichron Shmuel Sender</b> (<bdi lang="he" dir="rtl">זכרון שמואל סנדר</bdi>).</p>
             <div class="ned-bracha">
               <p class="ned-bracha-en">May the merit of supporting Torah learning bring you and your family bracha, hatzlacha, health and nachas.</p>
               <p class="ned-bracha-he" lang="he" dir="rtl">יהי רצון שזכות התורה תעמוד לכם ולכל בני ביתכם לברכה והצלחה, בריאות ונחת.</p>
