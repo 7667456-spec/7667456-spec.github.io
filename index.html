@@ -173,6 +173,7 @@
   .zelle-note{font-size:12.5px;color:var(--muted);margin:0 0 12px}
   .zelle-memo{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.5}
   .zelle-memo b{color:var(--ink);font-weight:600}
+  .zelle-row-memo{margin-top:6px}
   .zelle-row{display:flex;gap:8px;align-items:stretch}
   .zelle-addr{flex:1;min-width:0;display:flex;align-items:center;font-family:var(--body);font-size:15px;background:var(--surface);border:1px solid var(--chip-line);border-radius:3px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
   .zelle-copy{flex:0 0 auto;font-family:var(--body);font-size:13px;color:var(--pine-ink);background:var(--pine);border:1px solid var(--pine);border-radius:3px;padding:0 16px;cursor:pointer;transition:background .15s}
@@ -241,6 +242,7 @@
   footer .contact a{color:var(--gold-ink);text-decoration:none;border-bottom:1px solid var(--gold-ink)}
   footer .contact a:hover{color:var(--gold);border-bottom-color:var(--gold)}
   footer .contact a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  footer .legal{margin:12px auto 0;max-width:560px;font-size:12px;line-height:1.55;color:var(--muted);opacity:.88}
   .locs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;color:var(--muted);font-size:13.5px}
   .loc b{color:var(--ink);font-weight:600;font-family:var(--display);font-size:14px;display:block;margin-bottom:2px}
   .loc span{direction:rtl;display:inline-block}
@@ -675,7 +677,11 @@
               <span class="zelle-addr" id="zelleAddr">info@baisshalom.org</span>
               <button type="button" class="zelle-copy" id="zelleCopy">Copy</button>
             </div>
-            <p class="zelle-memo">In the Zelle memo, please note it is for: <b>451 Aitz Chaim</b></p>
+            <p class="zelle-memo">In the Zelle memo, please include:</p>
+            <div class="zelle-row zelle-row-memo">
+              <span class="zelle-addr" id="zelleMemo">451 Aitz Chaim</span>
+              <button type="button" class="zelle-copy" id="zelleMemoCopy">Copy</button>
+            </div>
 
             <button type="button" class="zelle-report" id="zelleReportBtn">I've sent my Zelle partnership →</button>
             <div class="zelle-form" id="zelleForm" hidden>
@@ -768,6 +774,7 @@
       <div class="loc"><b>Beit Shemesh</b><span>מר עוקבא 20, בית שמש</span></div>
     </div>
     <p class="contact">Contact: <a href="mailto:info@aitzchaimkollel.org">info@aitzchaimkollel.org</a></p>
+    <p class="legal">Registered Israeli Amuta (ע"ר 580746691 · Section 46) · US tax-deductible 501(c)(3) via Congregation Bais Shalom (EIN 46-4301263)</p>
   </div>
 </footer>
 
@@ -1068,6 +1075,7 @@
     });
   }
   wireCopy("zelleCopy", "zelleAddr");
+  wireCopy("zelleMemoCopy", "zelleMemo");
   wireCopy("einCopy", "einVal");
   wireCopy("dafMemoCopy", "dafMemoVal");
 
