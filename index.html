@@ -182,6 +182,20 @@
   .df-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px}
   .df-line .k{color:var(--muted);flex:0 0 auto}
   .df-line .v{text-align:right;min-width:0;overflow-x:auto;white-space:nowrap}
+  .df-line-memo{align-items:baseline}
+  .df-line-memo .v{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px 8px;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.4}
+  .df-line-memo .ein-copy{margin-left:0;flex:0 0 auto}
+  .df-portals{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .df-portals-label{margin:0 0 8px;text-align:center;font-size:12.5px;color:var(--muted)}
+  .df-portal-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .df-portal-list a{display:inline-block;text-decoration:none;font-family:var(--body);font-size:12.5px;line-height:1.2;color:var(--ink);background:var(--surface);border:1px solid var(--chip-line);border-radius:999px;padding:7px 11px;transition:border-color .15s,color .15s}
+  .df-portal-list a:hover{border-color:var(--pine);color:var(--gold-ink)}
+  .df-portal-list a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .df-other{margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.45}
+  @media (max-width:400px){
+    .df-line-memo{flex-direction:column;align-items:stretch;gap:2px}
+    .df-line-memo .v{justify-content:flex-start;text-align:left}
+  }
   .df-line .ein{font-variant-numeric:tabular-nums}
   .ein-copy{font-family:var(--body);font-size:12px;color:var(--gold-ink);background:none;border:0;border-bottom:1px solid var(--gold-ink);cursor:pointer;padding:0 0 1px;margin-left:8px}
   .ein-copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -620,16 +634,31 @@
           -->
 
           <button type="button" class="alt-btn" style="margin-top:12px" id="dfBtn" aria-expanded="false">
-            <span class="t">The Donors Fund</span>
-            <span class="s">Partner through your Donors Fund account</span>
+            <span class="t">Donor-Advised Fund (DAF)</span>
+            <span class="s">The Donors Fund, OJC Fund, Fidelity, Schwab &amp; more</span>
           </button>
 
           <div class="df-details" id="dfDetails" hidden>
-            <p class="df-intro">Search for this charity in your Donors Fund account:</p>
+            <p class="df-intro">Enter these details in your Donor-Advised Fund portal:</p>
             <div class="df-line"><span class="k">Charity</span><span class="v">Congregation Bais Shalom</span></div>
             <div class="df-line"><span class="k">Tax ID (EIN)</span><span class="v"><span class="ein" id="einVal">46-4301263</span><button type="button" class="ein-copy" id="einCopy">Copy</button></span></div>
+            <div class="df-line df-line-memo"><span class="k">Purpose / Memo</span><span class="v"><span id="dafMemoVal">Fund 451 – Aitz Chaim Kollel Network</span><button type="button" class="ein-copy" id="dafMemoCopy">Copy</button></span></div>
             <div class="df-badge">A registered 501(c)(3) organization</div>
-            <a class="df-go" href="https://www.thedonorsfund.org/portal/sign-in" target="_blank" rel="noopener noreferrer">Go to The Donors Fund →</a>
+            <div class="df-portals">
+              <p class="df-portals-label">Open your donor portal:</p>
+              <div class="df-portal-list">
+              <a href="https://app.thedonorsfund.org/sign-in" target="_blank" rel="noopener noreferrer">The Donors Fund</a>
+              <a href="https://aef.donorcentral.com/" target="_blank" rel="noopener noreferrer">American Endowment Foundation</a>
+              <a href="https://portal.ojcfund.org/Account/Login" target="_blank" rel="noopener noreferrer">OJC Fund</a>
+              <a href="https://rj.iphiview.com/rj/" target="_blank" rel="noopener noreferrer">Raymond James Charitable</a>
+              <a href="https://login.jcfny.org" target="_blank" rel="noopener noreferrer">Jewish Communal Fund</a>
+              <a href="https://charitablegift.fidelity.com/public/login/donor" target="_blank" rel="noopener noreferrer">Fidelity Charitable</a>
+              <a href="https://client.schwab.com/Areas/Access/Login?cgift=y" target="_blank" rel="noopener noreferrer">Schwab (DAFgiving360)</a>
+              <a href="https://app.matbia.org/auth" target="_blank" rel="noopener noreferrer">Matbia</a>
+              <a href="https://pledgercharitable.org/Account/Login" target="_blank" rel="noopener noreferrer">Pledger</a>
+              </div>
+              <p class="df-other">Using another DAF (Vanguard, etc.)? Use the details above.</p>
+            </div>
           </div>
 
           <button type="button" class="alt-btn" style="margin-top:12px" id="zelleToggle" aria-expanded="false">
@@ -1037,6 +1066,7 @@
   }
   wireCopy("zelleCopy", "zelleAddr");
   wireCopy("einCopy", "einVal");
+  wireCopy("dafMemoCopy", "dafMemoVal");
 
   // Reveal the charity details (name + EIN to copy) only when the donor opens The Donors Fund
   var dfBtn = document.getElementById("dfBtn");
