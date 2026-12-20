@@ -521,7 +521,7 @@
     .nf input{height:50px}
     .ned-methods{margin-top:12px}
     .ned-note{margin-top:14px;padding-top:12px}
-    #nedGive{font-size:18px;padding-left:10px;padding-right:10px}
+    #nedGive{font-size:clamp(14.5px,4vw,17px);padding-left:16px;padding-right:16px}
     #nedGiveLabel{white-space:nowrap !important}
     @media (max-width:360px){#nedGive{font-size:15px;letter-spacing:0}}
     @media (max-width:330px){#nedGive{font-size:14px}}
@@ -774,7 +774,7 @@
       <div class="loc"><b>Beit Shemesh</b><span>מר עוקבא 20, בית שמש</span></div>
     </div>
     <p class="contact">Contact: <a href="mailto:info@aitzchaimkollel.org">info@aitzchaimkollel.org</a></p>
-    <p class="legal">Israel: Zichron Shmuel Beitar (ע"ר 580746691 · Section 46)<br>US: Tax-deductible 501(c)(3) via Congregation Bais Shalom (EIN 46-4301263)</p>
+    <p class="legal">Israel: Zichron Shmuel Beitar (<bdi>ע"ר</bdi> 580746691 · Section 46)<br>US: Tax-deductible 501(c)(3) via Congregation Bais Shalom (EIN 46-4301263)</p>
   </div>
 </footer>
 
@@ -1192,7 +1192,7 @@
     var monthly = currentFreq === "month";
     var methods = nedMethodsFor(currentFreq);
     if (!nedBusy && currentAmount > 0){
-      var verb = methods.indexOf("ApplePay") >= 0 ? "Pay with Apple\u00a0Pay / Card" : (methods.indexOf("GooglePay") >= 0 ? "Pay with Google\u00a0Pay / Card" : "Pay by Card");
+      var verb = methods.indexOf("ApplePay") >= 0 ? "Apple\u00a0Pay / Card" : (methods.indexOf("GooglePay") >= 0 ? "Google\u00a0Pay / Card" : "Pay by Card");
       nedGiveLabel.textContent = verb + " · " + fmt(currentAmount) + (monthly ? "/mo" : "");
     }
     var apple = document.getElementById("nedBadgeApple");
