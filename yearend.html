@@ -577,20 +577,20 @@
 
         <span class="field-label" id="tierLabel">Choose your partnership</span>
         <div class="tiers" role="group" aria-labelledby="tierLabel">
-          <button type="button" class="tier" data-year="180" data-month="18" aria-pressed="false">
-            <span class="tier-info"><span class="tier-title">Chai partnership</span><span class="tier-sub">a share in the Torah of our avreichim</span></span>
+          <button type="button" class="tier" data-year="180" data-month="18" data-title-once="A week of an avreich" data-sub-once="the zechus of an avreich&#39;s full week of Torah learning" data-title-month="A day of learning each month" data-sub-month="the zechus of an avreich&#39;s full day of Torah, every month" aria-pressed="false">
+            <span class="tier-info"><span class="tier-title">A week of an avreich</span><span class="tier-sub">the zechus of an avreich&#39;s full week of Torah learning</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier tier-rec" data-year="360" data-month="36" aria-pressed="true">
-            <span class="tier-info"><span class="tier-flag">Recommended</span><span class="tier-title">Double Chai partnership</span><span class="tier-sub">a fuller share in the Torah of our avreichim</span></span>
+          <button type="button" class="tier tier-rec" data-year="360" data-month="36" data-title-once="A month of morning seder" data-sub-once="the zechus of an avreich&#39;s morning seder all month" data-title-month="Two days of learning each month" data-sub-month="the zechus of two full days of Torah learning, every month" aria-pressed="true">
+            <span class="tier-info"><span class="tier-flag">Recommended</span><span class="tier-title">A month of morning seder</span><span class="tier-sub">the zechus of an avreich&#39;s morning seder all month</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier" data-year="540" data-month="54" aria-pressed="false">
-            <span class="tier-info"><span class="tier-title">Triple Chai partnership</span><span class="tier-sub">a generous share in the Torah of our avreichim</span></span>
+          <button type="button" class="tier" data-year="540" data-month="54" data-title-once="A month of a full avreich" data-sub-once="the full Yissachar–Zevulun zechus of an avreich for a month" data-title-month="Three days of learning each month" data-sub-month="the zechus of three full days of Torah learning, every month" aria-pressed="false">
+            <span class="tier-info"><span class="tier-title">A month of a full avreich</span><span class="tier-sub">the full Yissachar–Zevulun zechus of an avreich for a month</span></span>
             <span class="tier-amt"></span>
           </button>
-          <button type="button" class="tier" data-year="1000" data-month="100" aria-pressed="false">
-            <span class="tier-info"><span class="tier-title">Year-end pillar</span><span class="tier-sub">sustaining our growing kollel</span></span>
+          <button type="button" class="tier" data-year="1000" data-month="100" data-title-once="A day of the entire kollel" data-sub-once="the zechus of over 50 avreichim learning Torah for a full day" data-title-month="A week of learning each month" data-sub-month="the zechus of an avreich&#39;s full week of Torah, every month" aria-pressed="false">
+            <span class="tier-info"><span class="tier-title">A day of the entire kollel</span><span class="tier-sub">the zechus of over 50 avreichim learning Torah for a full day</span></span>
             <span class="tier-amt"></span>
           </button>
         </div>
@@ -826,6 +826,10 @@
   function renderTierAmts(){
     tiers.forEach(function(t){
       t.querySelector(".tier-amt").innerHTML = fmt(tierAmount(t)) + (currentFreq === "month" ? "<small>/mo</small>" : "");
+      var titleEl = t.querySelector(".tier-title");
+      var subEl = t.querySelector(".tier-sub");
+      if (titleEl) titleEl.textContent = currentFreq === "month" ? (t.dataset.titleMonth || titleEl.textContent) : (t.dataset.titleOnce || titleEl.textContent);
+      if (subEl) subEl.textContent = currentFreq === "month" ? (t.dataset.subMonth || subEl.textContent) : (t.dataset.subOnce || subEl.textContent);
     });
   }
 
